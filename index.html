@@ -63,8 +63,20 @@ label{font-size:13px;color:var(--muted);display:block;margin:12px 0 5px}
 .detailhero{display:flex;gap:22px;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:24px}
 .detailhero .appicon{width:120px;height:120px;font-size:56px;border-radius:30px}
 .stats{display:flex;gap:22px;flex-wrap:wrap;margin:16px 0}.stats b{display:block;font-size:18px}
-.gallery{display:flex;gap:14px;overflow:auto;padding:8px 0}
-.shot{min-width:190px;height:340px;border-radius:24px;border:1px solid var(--line);padding:18px;display:flex;flex-direction:column;justify-content:space-between;color:#fff}
+.gallery{display:flex;gap:12px;overflow-x:auto;overflow-y:hidden;padding:8px 2px 14px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.gallery::-webkit-scrollbar{display:none}
+.shot{flex:0 0 auto;width:180px;height:320px;border-radius:16px;border:1px solid var(--line);padding:18px;display:flex;flex-direction:column;justify-content:space-between;color:#fff;scroll-snap-align:start;cursor:pointer}
+.psvideo{flex:0 0 auto;width:min(560px,86vw);aspect-ratio:16/9;height:auto;max-height:320px;border-radius:16px;border:1px solid var(--line);position:relative;overflow:hidden;scroll-snap-align:start;cursor:pointer;background:#000;padding:0}
+.psvideo video{width:100%;height:100%;object-fit:cover;display:block}
+.psplay{position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(180deg,transparent 55%,rgba(0,0,0,.55));color:#fff;pointer-events:none}
+.psplay b{width:64px;height:64px;border-radius:50%;background:rgba(0,0,0,.55);border:2px solid #fff;display:grid;place-items:center;font-size:26px;padding-left:4px}
+.psplay span{position:absolute;left:14px;bottom:12px;font-size:13px;font-weight:700;text-shadow:0 1px 4px #000}
+@media(max-width:640px){.shot{width:150px;height:267px}.psvideo{width:86vw}}
+.lightbox{position:fixed;inset:0;background:rgba(0,0,0,.94);z-index:120;display:grid;place-items:center;padding:18px}
+.lightbox img{max-width:100%;max-height:92vh;border-radius:14px;object-fit:contain}
+.lightbox video{width:min(960px,100%);max-height:92vh;border-radius:14px;background:#000}
+.lbclose{position:absolute;top:16px;right:16px;width:44px;height:44px;border-radius:50%;border:1px solid #ffffff55;background:#0009;color:#fff;font-size:20px;cursor:pointer;z-index:2}
+.lbnav{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:1px solid #ffffff55;background:#0009;color:#fff;font-size:22px;cursor:pointer;z-index:2}
 .shot .bar{height:10px;border-radius:99px;background:rgba(255,255,255,.35);margin:7px 0}
 .tabs{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0 0}
 .tab{padding:9px 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--muted);cursor:pointer}
@@ -251,8 +263,9 @@ function detailPage(slug){navHTML("");const a=appBySlug(slug);
  const related=publishedApps().filter(x=>x.id!==a.id&&(x.category===a.category||x.tags.some(t=>a.tags.includes(t)))).slice(0,4);
  const reviews=DB.reviews.filter(r=>r.appId===a.id&&r.status==="approved");
  const shots=(a.screenshots&&a.screenshots.length?a.screenshots:["Home","Features","Settings"]).map((s,i)=>
-  typeof s==="string"&&(s.startsWith("data:")||s.includes("/")||/\.(png|jpe?g|webp)$/i.test(s))?`<img class="shot" style="object-fit:cover;padding:0" loading="lazy" src="${esc(s)}" alt="${esc(a.name)} preview ${i+1}">`:
+  typeof s==="string"&&(s.startsWith("data:")||s.includes("/")||/\.(png|jpe?g|webp)$/i.test(s))?`<img class="shot" style="object-fit:cover;padding:0" loading="lazy" src="${esc(s)}" alt="${esc(a.name)} preview ${i+1}" onclick="openLightbox('${a.id}',${i})">`:
   `<div class="shot" style="background:linear-gradient(160deg,${esc(a.color)})"><b>${esc(a.name)}</b><div><div class="bar" style="width:80%"></div><div class="bar" style="width:60%"></div><div class="bar" style="width:70%"></div></div><span>${esc(s)}</span></div>`).join("");
+ const videoCard=a.previewVideo?`<div class="psvideo" onclick="openLightbox('${a.id}',-1)" role="button" aria-label="Play feature video"><video preload="metadata" playsinline muted poster="${esc((a.screenshots||[])[0]||"")}" src="${esc(a.previewVideo)}"></video><div class="psplay"><b>▶</b><span>▶ 10-second feature video</span></div></div>`:"";
  return`<p class="muted small"><a href="#/">Home</a> › <a href="#/explore?cat=${encodeURIComponent(a.category)}">${esc(a.category)}</a> › ${esc(a.name)}</p>
  <section class="detailhero">${iconHTML(a)}<div style="flex:1;min-width:240px">
  <h1 style="margin:0">${esc(a.name)} <span class="muted small">v${esc(a.version)}</span></h1>
@@ -270,9 +283,7 @@ function detailPage(slug){navHTML("");const a=appBySlug(slug);
  ${a.downloadUrl?"":`<p class="muted small">Download file is not attached yet — the owner will add it from the admin panel. Clicking Download shows the download-error page and records the click.</p>`}
  </div></section>
  <section class="section"><h2>Preview</h2>
- ${a.previewVideo?`<video controls preload="metadata" playsinline poster="${esc((a.screenshots||[])[0]||"")}" style="width:100%;border-radius:20px" src="${esc(a.previewVideo)}"></video><p class="muted small">▶ 10-second feature video — ${esc(a.name)}</p>`:
- `<div class="video" style="background:linear-gradient(135deg,${esc(a.color)})" onclick="playPreview(this,'${esc(a.name)}')" role="button" aria-label="Play 10 second preview">▶<span style="position:absolute;bottom:14px;font-size:14px">10-second preview</span></div>`}
- <div class="gallery">${shots}</div></section>
+ <div class="gallery">${videoCard}${shots}</div></section>
  <div class="tabs">${[["desc","Description"],["feat","Features"],["versions","Versions"],["reviews","Reviews ("+reviews.length+")"]].map(t=>`<button class="tab ${detailTab===t[0]?"active":""}" onclick="detailTab='${t[0]}';render()">${t[1]}</button>`).join("")}</div>
  <div class="panel">${detailTabHTML(a,reviews)}</div>
  <section class="section"><h2>FAQ</h2>
@@ -301,6 +312,19 @@ function detailTabHTML(a,reviews){
  <tr><td class="muted">Size / format</td><td>${esc(a.size||"—")} • ${esc(a.format)}</td></tr>
  <tr><td class="muted">Requirements</td><td>Min: ${esc(a.minReq)}<br>Recommended: ${esc(a.recReq)}</td></tr>
  <tr><td class="muted">Checksum</td><td>${a.checksum?`<code>${esc(a.checksum)}</code>`:"Not attached yet"}</td></tr></table>`}
+let _lb={app:null,idx:0};
+function openLightbox(id,idx){const a=DB.apps.find(x=>x.id===id);if(!a)return;_lb={app:a,idx};renderLightbox()}
+function renderLightbox(){const a=_lb.app,shots=(a.screenshots||[]).filter(s=>typeof s==="string"&&(s.startsWith("data:")||s.includes("/")));
+ const total=shots.length+(a.previewVideo?1:0);if(!total)return;
+ const cur=_lb.idx<0&&a.previewVideo?`<video controls autoplay playsinline src="${esc(a.previewVideo)}"></video>`:
+  `<img src="${esc(shots[Math.max(0,_lb.idx)]||"")}" alt="${esc(a.name)} preview">`;
+ $("#overlay").innerHTML=`<div class="lightbox" onclick="if(event.target===this)closeModal()">
+ <button class="lbclose" onclick="closeModal()" aria-label="Close">✕</button>
+ ${total>1?`<button class="lbnav" style="left:12px" onclick="lbStep(-1)" aria-label="Previous">‹</button>
+ <button class="lbnav" style="right:12px" onclick="lbStep(1)" aria-label="Next">›</button>`:""}${cur}</div>`;
+ document.onkeydown=e=>{if(e.key==="Escape")closeModal();if(e.key==="ArrowRight")lbStep(1);if(e.key==="ArrowLeft")lbStep(-1)}}
+function lbStep(d){const a=_lb.app,shots=(a.screenshots||[]).filter(s=>typeof s==="string"&&(s.startsWith("data:")||s.includes("/")));
+ const min=a.previewVideo?-1:0,max=shots.length-1;_lb.idx=Math.min(max,Math.max(min,_lb.idx+d));renderLightbox()}
 function playPreview(el,name){let s=10;el.innerHTML=`<span style="font-size:22px">▶ ${esc(name)} preview… ${s}s</span>`;
  const iv=setInterval(()=>{s--;if(s<=0){clearInterval(iv);el.innerHTML=`▶<span style="position:absolute;bottom:14px;font-size:14px">Replay 10-second preview</span>`}
  else el.innerHTML=`<span style="font-size:22px">▶ ${esc(name)} preview… ${s}s</span>`},1000)}
@@ -325,7 +349,7 @@ function sendReport(appId){DB.reports.unshift({id:uid(),appId,type:$("#rp-type")
  DB.events.push({id:uid(),type:"report",appId,at:new Date().toISOString()});save();closeModal();toast("Report sent to the owner.")}
 function reportReview(rid){DB.reports.unshift({id:uid(),appId:"",reviewId:rid,type:"Review report",text:"",status:"open",at:new Date().toISOString()});save();toast("Review reported.")}
 function openModal(html){$("#overlay").innerHTML=`<div class="modal" onclick="if(event.target===this)closeModal()"><div class="modalbox">${html}</div></div>`}
-function closeModal(){$("#overlay").innerHTML=""}
+function closeModal(){$("#overlay").innerHTML="";document.onkeydown=null}
 function staticPage(title,body,active){navHTML(active||title);return`<h1>${esc(title)}</h1><div class="panel">${body}</div>`}
 function legalPages(p){
  const s=DB.settings;
