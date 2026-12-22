@@ -163,21 +163,22 @@ function save(){try{localStorage.setItem("nexora_db_v1",JSON.stringify(DB))}catc
 function audit(action,detail){DB.audit.unshift({id:uid(),at:new Date().toISOString(),action,detail:detail||""});DB.audit=DB.audit.slice(0,300);save()}
 function isAdmin(){return sessionStorage.getItem("nexora_admin")==="1"}
 function publishedApps(){const now=new Date();return DB.apps.filter(a=>a.status==="published"||(a.status==="scheduled"&&a.scheduledAt&&new Date(a.scheduledAt)<=now))}
-function appBySlug(s){return DB.apps.find(a=>a.slug===s)}
+function safeDecode(s){try{return decodeURIComponent(String(s||""))}catch(e){return String(s||"")}}
+function appBySlug(s){const slug=safeDecode(s);return DB.apps.find(a=>a.slug===slug||safeDecode(a.slug)===slug)}
 function toast(msg){const t=document.createElement("div");t.className="toast";t.textContent=msg;document.body.appendChild(t);setTimeout(()=>t.remove(),3400)}
 function stars(a){const r=a.ratingCount?(a.ratingSum/a.ratingCount):0;return r?`<span class="stars">★</span> ${r.toFixed(1)} (${a.ratingCount})`:`<span class="stars">★</span> New`}
 function iconHTML(a,cls){return a.icon?`<img class="appicon" style="object-fit:cover" src="${esc(a.icon)}" alt="${esc(a.name)} icon">`:`<div class="appicon" style="background:linear-gradient(135deg,${esc(a.color||'#2563eb,#7c3aed')})">${esc(a.iconEmoji||a.name[0])}</div>`}
-function card(a){return`<article class="card">${iconHTML(a)}<h3><a href="#/app/${esc(a.slug)}">${esc(a.name)}</a></h3>
+function card(a){return`<article class="card">${iconHTML(a)}<h3><a href="#/app/${encodeURIComponent(a.slug)}">${esc(a.name)}</a></h3>
 <div class="muted small">${esc(a.category)} • v${esc(a.version)}</div><div class="small">${stars(a)}</div>
 <p class="muted small">${esc(a.short)}</p>
-<div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn small primary" href="#/app/${esc(a.slug)}">View</a>
+<div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn small primary" href="#/app/${encodeURIComponent(a.slug)}">View</a>
 <button class="btn small" onclick="toggleFav('${a.id}')">${DB.favorites.includes(a.id)?"♥ Saved":"♡ Save"}</button></div></article>`}
 function section(title,apps,link){if(!apps.length)return"";return`<section class="section"><div class="sectionhead"><h2>${esc(title)}</h2>${link?`<a class="muted" href="${link}">More →</a>`:""}</div><div class="grid">${apps.map(card).join("")}</div></section>`}
 function toggleFav(id){const i=DB.favorites.indexOf(id);i>=0?DB.favorites.splice(i,1):DB.favorites.push(id);save();toast(i>=0?"Removed from favorites":"Saved to favorites");render()}
 function toggleTheme(){const h=document.documentElement;h.dataset.theme=h.dataset.theme==="dark"?"light":"dark";localStorage.setItem("nexora_theme",h.dataset.theme)}
 document.documentElement.dataset.theme=localStorage.getItem("nexora_theme")||"dark";
 
-function parseRoute(){const h=location.hash.replace(/^#\/?/,"");const [path,qs]=h.split("?");return{parts:path.split("/").filter(Boolean),q:new URLSearchParams(qs||"")}}
+function parseRoute(){const h=location.hash.replace(/^#\/?/,"");const [path,qs]=h.split("?");return{parts:path.split("/").filter(Boolean).map(safeDecode),q:new URLSearchParams(qs||"")}}
 function navHTML(active){
  const links=[["#/","Home"],["#/explore","Explore"],["#/categories","Categories"],["#/latest","Latest"],["#/popular","Popular"],["#/featured","Featured"],["#/favorites","Favorites"],["#/about","About"],["#/contact","Contact"]];
  $("#navlinks").innerHTML=links.map(l=>`<a href="${l[0]}" class="${active===l[1]?"active":""}">${l[1]}</a>`).join("");
@@ -189,7 +190,7 @@ function navHTML(active){
 function searchBox(id){return`<div class="searchbar"><input id="${id}" type="search" placeholder="Search apps, tags, categories…" aria-label="Search apps" oninput="suggest(this)" onkeydown="if(event.key==='Enter')goSearch(this.value)"><button class="btn primary" onclick="goSearch(document.getElementById('${id}').value)">Search</button><div id="sug-${id}"></div></div>`}
 function suggest(inp){const box=document.getElementById("sug-"+inp.id);const q=inp.value.trim().toLowerCase();if(!q){box.innerHTML="";return}
  const hits=publishedApps().filter(a=>(a.name+" "+a.tags.join(" ")+" "+a.category).toLowerCase().includes(q)).slice(0,5);
- box.innerHTML=`<div class="suggest">${hits.length?hits.map(a=>`<button onclick="location.hash='#/app/${esc(a.slug)}'">${esc(a.iconEmoji)} <span><b>${esc(a.name)}</b><br><small class="muted">${esc(a.category)} • v${esc(a.version)}</small></span></button>`).join(""):`<button disabled>No suggestions — press Search</button>`}</div>`}
+ box.innerHTML=`<div class="suggest">${hits.length?hits.map(a=>`<button onclick="location.hash='#/app/${encodeURIComponent(a.slug)}'">${esc(a.iconEmoji)} <span><b>${esc(a.name)}</b><br><small class="muted">${esc(a.category)} • v${esc(a.version)}</small></span></button>`).join(""):`<button disabled>No suggestions — press Search</button>`}</div>`}
 function goSearch(q){location.hash="#/search?q="+encodeURIComponent(q||"")}
 function homePage(){navHTML("Home");const pub=publishedApps();
  const feat=pub.filter(a=>a.featured),latest=[...pub].sort((a,b)=>b.releaseDate.localeCompare(a.releaseDate)).slice(0,8),
@@ -223,7 +224,7 @@ function explorePage(q){navHTML("Explore");const pub=publishedApps();
  <select aria-label="Sort" onchange="_upd('sort',this.value)">${[["newest","Newest"],["updated","Recently updated"],["popular","Most downloaded"],["name","Name A–Z"]].map(s=>`<option value="${s[0]}" ${sort===s[0]?"selected":""}>${s[1]}</option>`).join("")}</select>
  <select aria-label="View" onchange="_upd('view',this.value)"><option value="grid" ${view==="grid"?"selected":""}>Grid view</option><option value="list" ${view==="list"?"selected":""}>List view</option></select></div>
  <div class="chips"><button class="chip ${!cat?"active":""}" onclick="_upd('cat','')">All</button>${DB.categories.filter(c=>c.enabled).map(c=>`<button class="chip ${cat===c.name?"active":""}" onclick="_upd('cat','${esc(c.name)}')">${esc(c.icon)} ${esc(c.name)}</button>`).join("")}</div>
- ${slice.length?(view==="grid"?`<div class="grid">${slice.map(card).join("")}</div>`:slice.map(a=>`<div class="listrow">${iconHTML(a)}<div style="flex:1"><b><a href="#/app/${esc(a.slug)}">${esc(a.name)}</a></b><div class="muted small">${stars(a)} • ${esc(a.category)} • v${esc(a.version)} • ${esc(a.platform)}</div><div class="muted small">${esc(a.short)}</div></div><a class="btn small primary" href="#/app/${esc(a.slug)}">View</a></div>`).join("")):`<div class="empty">No apps match these filters.</div>`}
+ ${slice.length?(view==="grid"?`<div class="grid">${slice.map(card).join("")}</div>`:slice.map(a=>`<div class="listrow">${iconHTML(a)}<div style="flex:1"><b><a href="#/app/${encodeURIComponent(a.slug)}">${esc(a.name)}</a></b><div class="muted small">${stars(a)} • ${esc(a.category)} • v${esc(a.version)} • ${esc(a.platform)}</div><div class="muted small">${esc(a.short)}</div></div><a class="btn small primary" href="#/app/${encodeURIComponent(a.slug)}">View</a></div>`).join("")):`<div class="empty">No apps match these filters.</div>`}
  <div style="display:flex;gap:8px;justify-content:center;margin-top:22px"><button class="btn small" ${page<=1?"disabled":""} onclick="location.hash='#/explore?${esc(new URLSearchParams({...Object.fromEntries(q),page:page-1}).toString())}'">← Prev</button><span class="badge">Page ${page} / ${pages}</span><button class="btn small" ${page>=pages?"disabled":""} onclick="location.hash='#/explore?${esc(new URLSearchParams({...Object.fromEntries(q),page:page+1}).toString())}'">Next →</button></div>`}
 function categoriesPage(){navHTML("Categories");const pub=publishedApps();
  return`<h1>Categories</h1><div class="grid">${DB.categories.filter(c=>c.enabled).sort((a,b)=>a.order-b.order).map(c=>{const n=pub.filter(a=>a.category===c.name).length;
@@ -300,13 +301,13 @@ function detailTabHTML(a,reviews){
 function playPreview(el,name){let s=10;el.innerHTML=`<span style="font-size:22px">▶ ${esc(name)} preview… ${s}s</span>`;
  const iv=setInterval(()=>{s--;if(s<=0){clearInterval(iv);el.innerHTML=`▶<span style="position:absolute;bottom:14px;font-size:14px">Replay 10-second preview</span>`}
  else el.innerHTML=`<span style="font-size:22px">▶ ${esc(name)} preview… ${s}s</span>`},1000)}
-function shareApp(slug){const url=location.href.split("#")[0]+"#/app/"+slug;
+function shareApp(slug){const url=location.href.split("#")[0]+"#/app/"+encodeURIComponent(safeDecode(slug));
  if(navigator.share)navigator.share({title:"NEXORA",url}).catch(()=>{});
  else navigator.clipboard?.writeText(url).then(()=>toast("Link copied")).catch(()=>prompt("Copy this link:",url))}
 function recordDownload(a,version){a.downloads++;DB.events.push({id:uid(),type:"download_click",appId:a.id,version:version||a.version,at:new Date().toISOString()});save()}
 function downloadApp(id){const a=DB.apps.find(x=>x.id===id);recordDownload(a);
  if(a.downloadUrl){toast("Download starting…");const l=document.createElement("a");l.href=a.downloadUrl;l.download="";l.rel="noopener";document.body.appendChild(l);l.click();l.remove()}
- else location.hash="#/download-error/"+a.slug}
+ else location.hash="#/download-error/"+encodeURIComponent(a.slug)}
 function downloadVersion(appId,vid){const a=DB.apps.find(x=>x.id===appId),v=a.versions.find(x=>x.id===vid);recordDownload(a,v.version);
  const l=document.createElement("a");l.href=v.url;l.download="";document.body.appendChild(l);l.click();l.remove()}
 function submitReview(appId){const name=$("#rv-name").value.trim(),text=$("#rv-text").value.trim(),starsN=+$("#rv-stars").value;
@@ -340,7 +341,7 @@ function sendContact(){const n=$("#ct-name").value.trim(),m=$("#ct-msg").value.t
 function notFound(){navHTML("");return`<div class="empty"><h1 style="font-size:64px;margin:0">404</h1><p>This page or application was not found, or it is not published.</p><a class="btn primary" href="#/">Go home</a></div>`}
 function downloadError(slug){navHTML("");const a=appBySlug(slug);
  return`<div class="empty"><h1>Download unavailable</h1><p>${a?esc(a.name):"This app"} has no download file attached yet, or the link is broken.</p>
- <p style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap">${a?`<button class="btn" onclick="reportApp('${a.id}')">Report broken link</button><a class="btn primary" href="#/app/${esc(a.slug)}">Back to app</a>`:`<a class="btn primary" href="#/">Go home</a>`}</p></div>`}
+ <p style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap">${a?`<button class="btn" onclick="reportApp('${a.id}')">Report broken link</button><a class="btn primary" href="#/app/${encodeURIComponent(a.slug)}">Back to app</a>`:`<a class="btn primary" href="#/">Go home</a>`}</p></div>`}
 
 let adminTab="dashboard",editingId=null;
 function adminPage(){navHTML("");
@@ -392,7 +393,7 @@ function adminAppsList(){const q=(window._aq||"").toLowerCase(),st=window._ast||
  <div class="muted small">${esc(a.category)} • v${esc(a.version)} • ${a.downloads} clicks • updated ${fmtDate(a.updatedAt)}</div></div>
  <span style="display:flex;gap:6px;flex-wrap:wrap">
  <button class="btn small" onclick="editingId='${a.id}';render()">Edit</button>
- <a class="btn small" href="#/app/${esc(a.slug)}">Preview</a>
+ <a class="btn small" href="#/app/${encodeURIComponent(a.slug)}">Preview</a>
  <button class="btn small" onclick="setStatus('${a.id}','${a.status==="published"?"draft":"published"}')">${a.status==="published"?"Unpublish":"Publish"}</button>
  <button class="btn small" onclick="setStatus('${a.id}','archived')">Archive</button>
  <button class="btn small danger" onclick="deleteApp('${a.id}')">Delete</button></span></div>`).join("")||'<div class="empty">No applications match.</div>'}`}
@@ -591,7 +592,7 @@ function downloadText(name,text,type){const a=document.createElement("a");
  a.href=URL.createObjectURL(new Blob([text],{type:type||"text/plain"}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
 function exportJSON(){downloadText("nexora-backup-"+today()+".json",JSON.stringify(DB,null,2),"application/json");audit("export","backup")}
 function exportSitemap(){const base=location.href.split("#")[0];
- const urls=["", "#/explore","#/categories",...publishedApps().map(a=>"#/app/"+a.slug)];
+ const urls=["", "#/explore","#/categories",...publishedApps().map(a=>"#/app/"+encodeURIComponent(a.slug))];
  downloadText("sitemap.xml",'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+
  urls.map(u=>`  <url><loc>${base}${u}</loc></url>`).join("\n")+"\n</urlset>","application/xml");toast("Sitemap generated (published pages only)")}
 function importJSON(){const file=$("#imp-file").files[0];if(!file)return toast("Choose a backup JSON file.");
