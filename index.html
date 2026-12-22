@@ -433,7 +433,9 @@ function appForm(id){const isNew=id==="new";
  <label>Changelog / release notes</label><textarea id="f-changelog" rows="2">${esc(a.changelog)}</textarea>
  <h3>Upload release file</h3>
  <p class="muted small">Allowed: ${esc(DB.settings.allowedExt)} • Max ${DB.settings.maxUploadMB} MB. Local build validates + hashes the file and stores metadata; the file itself must be hosted (Firebase Storage / GitHub Releases) and its URL pasted above. Never promise unlimited storage.</p>
- <input type="file" id="up-file">
+ <input type="file" id="up-file" accept=".apk,.xapk,.exe,.zip,.html" onchange="onReleaseFileSelect(this)">
+ <p class="small muted">📱 APK সিলেক্ট করলেই অ্যাপের আসল লোগো (launcher icon) অটোমেটিক বের করে নিচে বসিয়ে দেবে — আলাদা করে লোগো আপলোড লাগবে না।</p>
+ <div id="apk-icon-preview" style="display:flex;gap:12px;align-items:center;margin:8px 0">${a.icon?`<img src="${esc(a.icon)}" alt="App logo" style="width:72px;height:72px;border-radius:18px;object-fit:cover"><span class="small muted">Current logo — APK সিলেক্ট করলে নতুন লোগো দিয়ে বদলে যাবে।</span>`:`<span class="small muted">No logo yet — APK সিলেক্ট করলেই লোগো অটো আসবে।</span>`}</div>
  <div class="progress" style="margin:10px 0"><i id="up-bar"></i></div><p class="small muted" id="up-msg"></p>
  <button class="btn" onclick="handleUpload()">Validate &amp; hash file</button>
  <button class="btn" onclick="document.getElementById('up-file').value='';document.getElementById('up-bar').style.width='0';document.getElementById('up-msg').textContent='Upload cancelled.'">Cancel upload</button>
@@ -445,6 +447,81 @@ function appForm(id){const isNew=id==="new";
  <p style="display:flex;gap:9px;flex-wrap:wrap;margin-top:20px">
  <button class="btn primary" onclick="saveApp('${id}')">Save application</button>
  <button class="btn" onclick="editingId=null;render()">Back to list</button></p></div>`}
+/* ---- Auto logo from APK: tiny built-in ZIP reader (no CDN/library) ----
+   APK is a ZIP. We read its central directory, pick the highest-density
+   launcher icon raster (png/webp/jpg), inflate it (stored or deflate-raw
+   via DecompressionStream) and use it as the app logo. */
+function zipEntries(buf){const dv=new DataView(buf),u8=new Uint8Array(buf);
+ let eocd=-1;for(let i=buf.byteLength-22;i>=Math.max(0,buf.byteLength-65558);i--){if(dv.getUint32(i,true)===0x06054b50){eocd=i;break}}
+ if(eocd<0)throw new Error("Not a ZIP/APK file");
+ const count=dv.getUint16(eocd+10,true);let off=dv.getUint32(eocd+16,true);const out=[];
+ for(let n=0;n<count&&off+46<=buf.byteLength;n++){if(dv.getUint32(off,true)!==0x02014b50)break;
+  const method=dv.getUint16(off+10,true),comp=dv.getUint32(off+20,true),size=dv.getUint32(off+24,true),
+   nl=dv.getUint16(off+28,true),xl=dv.getUint16(off+30,true),cl=dv.getUint16(off+32,true),
+   local=dv.getUint32(off+42,true);
+  const name=new TextDecoder().decode(u8.subarray(off+46,off+46+nl));
+  out.push({name,method,comp,size,local});off+=46+nl+xl+cl}
+ return out}
+async function zipExtract(buf,e){const dv=new DataView(buf);
+ if(dv.getUint32(e.local,true)!==0x04034b50)throw new Error("Bad ZIP entry");
+ const nl=dv.getUint16(e.local+26,true),xl=dv.getUint16(e.local+28,true),start=e.local+30+nl+xl;
+ const data=buf.slice(start,start+e.comp);
+ if(e.method===0)return data;
+ if(e.method===8){if(typeof DecompressionStream==="undefined")throw new Error("Browser cannot inflate APK icon");
+  return await new Response(new Blob([data]).stream().pipeThrough(new DecompressionStream("deflate-raw"))).arrayBuffer()}
+ throw new Error("Unsupported ZIP method "+e.method)}
+function apkIconScore(e){const p=e.name.toLowerCase();
+ if(!/\.(png|webp|jpe?g)$/.test(p)||e.size<200||e.size>4*1024*1024)return -1;
+ if(!p.startsWith("res/")||!(p.includes("/mipmap")||p.includes("/drawable")))return -1;
+ const base=p.split("/").pop().replace(/\.(png|webp|jpe?g)$/,"");
+ let s=0;
+ if(base==="ic_launcher"||base.startsWith("ic_launcher_")&&!base.includes("round")&&!base.includes("foreground"))s+=100;
+ else if(base.includes("launcher")&&!base.includes("round"))s+=90;
+ else if(base==="icon"||base.startsWith("icon_")||base.endsWith("_icon"))s+=80;
+ else if(base.includes("logo"))s+=70;
+ else if(base.includes("foreground"))s+=60;
+ else if(base.includes("round"))s+=50;
+ else return -1;
+ const dens=[["xxxhdpi",60],["xxhdpi",50],["xhdpi",40],["hdpi",30],["nodpi",25],["mdpi",20],["ldpi",10],["anydpi",5]];
+ for(const[d,w]of dens)if(p.includes("-"+d)){s+=w;break}
+ if(p.includes("/mipmap"))s+=10;
+ return s}
+async function extractApkIcon(buf){const cands=zipEntries(buf).map(e=>({e,s:apkIconScore(e)})).filter(x=>x.s>=0)
+  .sort((a,b)=>b.s-a.s||b.e.size-a.e.size);
+ if(!cands.length)return null;
+ const top=cands[0].e,raw=await zipExtract(buf,top);
+ const ext=top.name.split(".").pop().toLowerCase(),mime=ext==="webp"?"image/webp":ext==="png"?"image/png":"image/jpeg";
+ /* Normalise to max 512px PNG so webp works everywhere + localStorage stays small */
+ try{const bmp=await createImageBitmap(new Blob([raw],{type:mime}));
+  const scale=Math.min(1,512/Math.max(bmp.width,bmp.height)),cv=document.createElement("canvas");
+  cv.width=Math.max(1,Math.round(bmp.width*scale));cv.height=Math.max(1,Math.round(bmp.height*scale));
+  cv.getContext("2d").drawImage(bmp,0,0,cv.width,cv.height);
+  return{dataUrl:cv.toDataURL("image/png"),entry:top.name,width:bmp.width,height:bmp.height}}
+ catch(_){let bin="";const u8=new Uint8Array(raw);
+  for(let i=0;i<u8.length;i+=32768)bin+=String.fromCharCode.apply(null,u8.subarray(i,i+32768));
+  return{dataUrl:"data:"+mime+";base64,"+btoa(bin),entry:top.name,width:0,height:0}}}
+async function applyApkIcon(buf,fileName){const msg=$("#up-msg"),prev=$("#apk-icon-preview");
+ try{const icon=await extractApkIcon(buf);
+  if(!icon){if(msg)msg.textContent="⚠️ APK-তে launcher লোগো পাওয়া যায়নি — লোগো হাতে বসাতে হবে।";return null}
+  window._edit.icon=icon.dataUrl;
+  if(prev)prev.innerHTML=`<img src="${icon.dataUrl}" alt="App logo" style="width:72px;height:72px;border-radius:18px;object-fit:cover"><span class="small">✅ লোগো অটো নেওয়া হয়েছে<br><span class="muted">${esc(icon.entry)}${icon.width?" • "+icon.width+"×"+icon.height:""} — Save application চাপলেই সেভ হবে।</span></span>`;
+  audit("apk-icon-auto",fileName+" ← "+icon.entry);return icon}
+ catch(e){if(msg)msg.textContent="⚠️ লোগো বের করা যায়নি ("+e.message+") — বাকি তথ্য ঠিক আছে।";return null}}
+async function onReleaseFileSelect(inp){const file=inp.files&&inp.files[0];if(!file)return;
+ const msg=$("#up-msg"),ext=file.name.split(".").pop().toLowerCase();
+ /* Auto-fill size / format / name / version from the file name (only empty/default fields) */
+ const sizeEl=$("#f-size");if(sizeEl)sizeEl.value=(file.size/1048576).toFixed(1)+" MB";
+ const fmtEl=$("#f-format");if(fmtEl&&["apk","xapk","exe","zip","html"].includes(ext))fmtEl.value=ext.toUpperCase();
+ const clean=file.name.replace(/\.[^.]+$/,"");
+ const ver=(clean.match(/[-_ ]v?(\d+(?:\.\d+){1,3})(?:[-_ ]|$)/i)||[])[1];
+ const verEl=$("#f-version");if(ver&&verEl&&(!verEl.value||verEl.value==="1.0"))verEl.value=ver;
+ const nameEl=$("#f-name");
+ if(nameEl&&!nameEl.value.trim())nameEl.value=clean.replace(/[-_ ]v?\d+(?:\.\d+){0,3}$/i,"").replace(/[-_]+/g," ").trim();
+ if(ext!=="apk"){if(msg)msg.textContent="ℹ️ "+file.name+" সিলেক্ট হয়েছে। অটো লোগো শুধু APK থেকে আসে।";return}
+ if(msg)msg.textContent="📱 APK পড়ছি, লোগো বের করছি…";
+ const buf=await file.arrayBuffer();window._pendingBuf=buf;
+ const icon=await applyApkIcon(buf,file.name);
+ if(icon&&msg)msg.textContent="✅ লোগো বসে গেছে। এবার Validate & hash চাপো, তারপর Save।"}
 async function handleUpload(){const inp=$("#up-file"),file=inp.files[0],msg=$("#up-msg"),bar=$("#up-bar");
  if(!file)return msg.textContent="Choose a file first.";
  const ext=file.name.split(".").pop().toLowerCase(),allowed=DB.settings.allowedExt.split(",").map(s=>s.trim());
@@ -452,7 +529,8 @@ async function handleUpload(){const inp=$("#up-file"),file=inp.files[0],msg=$("#
  if(file.size>DB.settings.maxUploadMB*1024*1024)return msg.textContent="❌ File is larger than "+DB.settings.maxUploadMB+" MB limit.";
  const dup=DB.apps.some(a=>a.checksum&&window._pendingHash&&a.checksum===window._pendingHash);
  bar.style.width="30%";msg.textContent="Reading "+file.name+" ("+(file.size/1048576).toFixed(2)+" MB, "+(file.type||"unknown MIME")+")…";
- try{const buf=await file.arrayBuffer();bar.style.width="70%";
+ try{const buf=window._pendingBuf&&window._pendingBuf.byteLength===file.size?window._pendingBuf:await file.arrayBuffer();bar.style.width="70%";
+  if(ext==="apk"&&!(window._edit.icon||"").startsWith("data:"))await applyApkIcon(buf,file.name);
   const hash=await sha256(buf);bar.style.width="100%";
   const isDup=DB.apps.some(a=>a.checksum===hash);
   $("#f-checksum").value=hash;$("#f-size").value=(file.size/1048576).toFixed(1)+" MB";
