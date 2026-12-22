@@ -140,6 +140,7 @@ const SEED_APPS=[
 ["RocketShare","Tools","📤","#b91c1c,#f59e0b","Send all file types without internet.","Internet-free file transfer with nearby discovery, QR connect, group share, phone clone, PC send, gallery, players and file manager.","1.4","APK","Android 8+","share,files,offline,transfer",true],
 ["Video Downloader","Media","⬇️","#be123c,#7c3aed","Universal video downloader tool.","Paste a link and download video in available quality, with a clean mobile interface.","4.0","HTML","Web / Android","video,download,media",false],
 ["Temp Mail","Tools","✉️","#334155,#0891b2","Disposable temporary email inbox.","Generate a temporary email address and read incoming messages without using your real inbox.","4.0","HTML","Web / Android","email,temp,privacy",false]];
+const DOWNLOAD_URLS={"rocketshare":"https://github.com/mdratul-assets/nexora-software-hub/releases/download/apps-v1/RocketShare-v1.4.apk","ফোন-ডাক্তার":"https://github.com/mdratul-assets/nexora-software-hub/releases/download/apps-v1/Phone-Doctor-v1.3.apk","bt-talk":"https://github.com/mdratul-assets/nexora-software-hub/releases/download/apps-v1/BT-Talk-v9.9.9.apk","ফোন-রাখি":"https://github.com/mdratul-assets/nexora-software-hub/releases/download/apps-v1/Phone-Rakhi-v2.6.apk","md-ratul-tunnel":"https://github.com/mdratul-assets/nexora-software-hub/releases/download/apps-v1/MD-RATUL-Tunnel-v24.apk"};
 function seedDB(){
  const cats=["AI","VPN","Chat","Tools","Education","Media"].map((n,i)=>({id:"cat"+i,name:n,slug:slugify(n),icon:["🤖","🛡️","💬","🧰","🎓","🎬"][i],enabled:true,order:i}));
  const apps=SEED_APPS.map((a,i)=>{const id="app"+(i+1);const isUcep=a[0]==="UCEP Plumbing";const sl=slugify(a[0]);
@@ -147,10 +148,10 @@ function seedDB(){
   short:a[4],description:a[5],category:a[1],tags:a[9].split(","),platform:a[8].includes("Web")?"Web App":"Android",devices:a[8],
   version:a[6],releaseDate:"2026-12-16",size:"",format:a[7],checksum:"",minReq:a[8],recReq:"2 GB RAM or more",
   features:["Made by MD RATUL","Bangla + English where applicable","Regular updates from the owner"],install:"Download the file, allow install from your browser if Android asks, then open the app.",
-  changelog:"Latest owner release.",downloadUrl:"",downloadType:"direct",status:isUcep?"draft":"published",scheduledAt:"",featured:a[10],
+  changelog:"Latest owner release.",downloadUrl:DOWNLOAD_URLS[sl]||"",downloadType:"direct",status:isUcep?"draft":"published",scheduledAt:"",featured:a[10],
   seoTitle:a[0]+" — NEXORA Software Hub",seoDesc:a[4],views:0,downloads:0,ratingSum:0,ratingCount:0,order:i,
   createdAt:"2026-12-16T00:00:00.000Z",updatedAt:"2026-12-16T00:00:00.000Z",
-  versions:[{id:id+"v1",version:a[6],date:"2026-12-16",size:"",checksum:"",notes:"Current release.",minOS:a[8],url:"",current:true}]}});
+  versions:[{id:id+"v1",version:a[6],date:"2026-12-16",size:"",checksum:"",notes:"Current release.",minOS:a[8],url:DOWNLOAD_URLS[sl]||"",current:true}]}});
  return{apps,categories:cats,tags:[...new Set(apps.flatMap(a=>a.tags))],
  settings:{siteName:"NEXORA Software Hub",tagline:"Owner-controlled software marketplace by MD RATUL",about:"NEXORA Software Hub is the official home of applications made by MD RATUL. Only the owner can publish apps here; visitors can browse, search and download published releases.",contactEmail:"",facebook:"https://facebook.com/md.roy.419607",telegram:"https://t.me/black8697",tiktok:"https://tiktok.com/@black_x_nox696",announcement:"",maintenance:false,allowReviews:true,maxUploadMB:200,allowedExt:"apk,exe,zip,html,png,jpg,jpeg,webp,mp4,pdf"},
  admin:{passHash:hashPw("nexora123"),name:"MD RATUL"},
@@ -158,7 +159,7 @@ function seedDB(){
 }
 let DB;
 try{DB=JSON.parse(localStorage.getItem("nexora_db_v1"))||seedDB()}catch(e){DB=seedDB()}
-DB.apps.forEach(a=>{if(SEED_APPS.some(x=>slugify(x[0])===a.slug)&&(!a.previewVideo||!(a.screenshots||[]).some(s=>String(s).includes("media/")))){a.screenshots=[1,2,3,4].map(n=>"media/"+a.slug+"/preview-"+n+".jpg");a.previewVideo="media/"+a.slug+"/feature.mp4";a.cover=a.screenshots[0]}});
+DB.apps.forEach(a=>{if(SEED_APPS.some(x=>slugify(x[0])===a.slug)&&(!a.previewVideo||!(a.screenshots||[]).some(s=>String(s).includes("media/")))){a.screenshots=[1,2,3,4].map(n=>"media/"+a.slug+"/preview-"+n+".jpg");a.previewVideo="media/"+a.slug+"/feature.mp4";a.cover=a.screenshots[0]}const du=DOWNLOAD_URLS[a.slug];if(du&&SEED_APPS.some(x=>slugify(x[0])===a.slug)){if(!a.downloadUrl)a.downloadUrl=du;(a.versions||[]).forEach(v=>{if(v.current&&!v.url)v.url=du})}});
 function save(){try{localStorage.setItem("nexora_db_v1",JSON.stringify(DB))}catch(e){toast("Storage full — export a backup and remove large media.")}}
 function audit(action,detail){DB.audit.unshift({id:uid(),at:new Date().toISOString(),action,detail:detail||""});DB.audit=DB.audit.slice(0,300);save()}
 function isAdmin(){return sessionStorage.getItem("nexora_admin")==="1"}
