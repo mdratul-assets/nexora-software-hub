@@ -112,7 +112,6 @@ footer{border-top:1px solid var(--line);background:var(--bg2);padding:34px 16px 
 <a class="logo" href="#/">NEXORA<small>SOFTWARE HUB</small></a>
 <div class="navlinks" id="navlinks"></div>
 <button class="iconbtn" onclick="toggleTheme()" aria-label="Toggle theme">◐</button>
-<a class="btn small" href="#/admin">Admin</a>
 </nav></header>
 <main id="app" tabindex="-1"><div class="empty">Loading NEXORA…</div></main>
 <footer><div class="foot">
@@ -125,10 +124,16 @@ footer{border-top:1px solid var(--line);background:var(--bg2);padding:34px 16px 
 <div id="overlay"></div>
 <script>
 "use strict";
-/* NEXORA Software Hub — local-first build.
-   REAL SECURITY NOTE: local admin login is a demo gate only.
-   Production must use Firebase Auth + Firestore/Storage rules (see README + rules files). */
-const FIREBASE_CONFIG={apiKey:"",authDomain:"",projectId:"",storageBucket:"",messagingSenderId:"",appId:""}; // owner fills; never put service-account keys here
+/* NEXORA Software Hub — Firebase-secured build.
+   Public visitors read ONLY published apps from Firestore (rules-enforced).
+   Admin lives at the secret #/admin route (no visible link) and requires
+   Firebase Auth as the verified owner email below. Client checks are UX only;
+   firestore.rules is the real security boundary. The web apiKey is a public
+   project identifier, not a secret — never put service-account keys here.
+   Files (APK/AAB/media) are hosted via GitHub Release URLs, not Firebase
+   Storage (Storage is not on the free plan for new projects). */
+const FIREBASE_CONFIG={apiKey:"AIzaSyCTNNThK-cqffRYCW3ampLF9ZoKGJySYuc",authDomain:"nexora-software-hub.firebaseapp.com",projectId:"nexora-software-hub",storageBucket:"nexora-software-hub.firebasestorage.app",messagingSenderId:"721188631344",appId:"1:721188631344:web:2bc5fc0dfe315402780ef5"};
+const OWNER_EMAIL="mdrhe230126@gmail.com";
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const slugify=s=>String(s).toLowerCase().trim().replace(/[^a-z0-9\u0980-\u09FF]+/g,"-").replace(/^-|-$/g,"")||"app-"+Date.now();
@@ -136,7 +141,6 @@ const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
 const today=()=>new Date().toISOString().slice(0,10);
 const fmtDate=d=>d?new Date(d).toLocaleDateString(undefined,{day:"numeric",month:"short",year:"numeric"}):"—";
 async function sha256(buf){try{const h=await crypto.subtle.digest("SHA-256",buf);return [...new Uint8Array(h)].map(b=>b.toString(16).padStart(2,"0")).join("")}catch(e){return ""}}
-function hashPw(s){let h=5381;for(const c of s)h=((h<<5)+h+c.charCodeAt(0))>>>0;return "h"+h.toString(16)}
 
 
 const SEED_APPS=[
@@ -166,17 +170,20 @@ function seedDB(){
   versions:[{id:id+"v1",version:a[6],date:"2026-12-16",size:"",checksum:"",notes:"Current release.",minOS:a[8],url:DOWNLOAD_URLS[sl]||"",current:true}]}});
  return{apps,categories:cats,tags:[...new Set(apps.flatMap(a=>a.tags))],
  settings:{siteName:"NEXORA Software Hub",tagline:"Owner-controlled software marketplace by MD RATUL",about:"NEXORA Software Hub is the official home of applications made by MD RATUL. Only the owner can publish apps here; visitors can browse, search and download published releases.",contactEmail:"",facebook:"https://facebook.com/md.roy.419607",telegram:"https://t.me/black8697",tiktok:"https://tiktok.com/@black_x_nox696",announcement:"",maintenance:false,allowReviews:true,maxUploadMB:200,allowedExt:"apk,aab,xapk,exe,zip,html,png,jpg,jpeg,webp,mp4,pdf"},
- admin:{passHash:hashPw("nexora123"),name:"MD RATUL"},
+ admin:{name:"MD RATUL"},hiddenSlugs:[],
  events:[],reviews:[],reports:[],favorites:[],recent:[],audit:[],logins:[],searches:[],media:[]};
 }
 let DB;
 try{DB=JSON.parse(localStorage.getItem("nexora_db_v1"))||seedDB()}catch(e){DB=seedDB()}
+if(DB.admin)delete DB.admin.passHash; /* legacy local password gate removed */
+if(!Array.isArray(DB.hiddenSlugs))DB.hiddenSlugs=[];
+try{sessionStorage.removeItem("nexora_admin")}catch(e){}
 if(DB.settings&&DB.settings.allowedExt&&!DB.settings.allowedExt.split(",").map(s=>s.trim()).includes("aab"))DB.settings.allowedExt="aab,"+DB.settings.allowedExt;
 DB.apps.forEach(a=>{if(a.slug==="imei-to-info"&&(a.name==="IMEI TO INFO"||a.name==="IMEI 2 INFO"||!a.downloadUrl)){a.name="IMEI INFO PRO";a.short="Professional online IMEI information lookup with multiple search engines.";a.description="IMEI INFO PRO — all-online IMEI lookup with account login and multiple search engines. No offline database; always live information.";a.seoTitle="IMEI INFO PRO — NEXORA Software Hub";a.seoDesc=a.short;a.downloadUrl=DOWNLOAD_URLS["imei-to-info"];(a.versions||[]).forEach(v=>{if(v.current)v.url=a.downloadUrl})}});
 DB.apps.forEach(a=>{if(SEED_APPS.some(x=>slugify(x[0])===a.slug)&&(!a.previewVideo||!(a.screenshots||[]).some(s=>String(s).includes("media/")))){a.screenshots=[1,2,3,4].map(n=>"media/"+a.slug+"/preview-"+n+".jpg");a.previewVideo="media/"+a.slug+"/feature.mp4";a.cover=a.screenshots[0]}if(SEED_APPS.some(x=>slugify(x[0])===a.slug)&&!a.icon)a.icon="media/"+a.slug+"/logo.png";const du=DOWNLOAD_URLS[a.slug];if(du&&SEED_APPS.some(x=>slugify(x[0])===a.slug)){if(!a.downloadUrl)a.downloadUrl=du;(a.versions||[]).forEach(v=>{if(v.current&&!v.url)v.url=du})}});
 function save(){try{localStorage.setItem("nexora_db_v1",JSON.stringify(DB))}catch(e){toast("Storage full — export a backup and remove large media.")}}
 function audit(action,detail){DB.audit.unshift({id:uid(),at:new Date().toISOString(),action,detail:detail||""});DB.audit=DB.audit.slice(0,300);save()}
-function isAdmin(){return sessionStorage.getItem("nexora_admin")==="1"}
+function isAdmin(){return FB.owner===true}
 function publishedApps(){const now=new Date();return DB.apps.filter(a=>a.status==="published"||(a.status==="scheduled"&&a.scheduledAt&&new Date(a.scheduledAt)<=now))}
 function safeDecode(s){try{return decodeURIComponent(String(s||""))}catch(e){return String(s||"")}}
 function appBySlug(s){const slug=safeDecode(s);return DB.apps.find(a=>a.slug===slug||safeDecode(a.slug)===slug)}
@@ -192,6 +199,213 @@ function section(title,apps,link){if(!apps.length)return"";return`<section class
 function toggleFav(id){const i=DB.favorites.indexOf(id);i>=0?DB.favorites.splice(i,1):DB.favorites.push(id);save();toast(i>=0?"Removed from favorites":"Saved to favorites");render()}
 function toggleTheme(){const h=document.documentElement;h.dataset.theme=h.dataset.theme==="dark"?"light":"dark";localStorage.setItem("nexora_theme",h.dataset.theme)}
 document.documentElement.dataset.theme=localStorage.getItem("nexora_theme")||"dark";
+
+
+/* ================= Firebase (compat SDK, lazy-loaded) =================
+   SDK scripts load after first paint (public) or on #/admin (auth),
+   so the catalog renders instantly from the seed and upgrades in place. */
+const FB={ready:null,authPromise:null,authFailed:false,authReady:false,auth:null,db:null,user:null,owner:false,deniedEmail:"",adminLoaded:false,error:""};
+const FB_VER="10.12.2";
+function loadScript(src){return new Promise((res,rej)=>{const el=document.createElement("script");
+ el.src=src;el.async=true;el.onload=res;el.onerror=()=>rej(new Error("Could not load "+src));
+ document.head.appendChild(el)})}
+async function ensureFirebase(needAuth){
+ if(!FB.ready){FB.ready=(async()=>{
+  const base="https://www.gstatic.com/firebasejs/"+FB_VER+"/";
+  await loadScript(base+"firebase-app-compat.js");
+  await loadScript(base+"firebase-firestore-compat.js");
+  if(!firebase.apps.length)firebase.initializeApp(FIREBASE_CONFIG);
+  FB.db=firebase.firestore();
+ })();FB.ready.catch(()=>{FB.ready=null})}
+ await FB.ready;
+ if(needAuth&&!FB.auth){
+  if(!FB.authPromise)FB.authPromise=(async()=>{
+  await loadScript("https://www.gstatic.com/firebasejs/"+FB_VER+"/firebase-auth-compat.js");
+  FB.auth=firebase.auth();
+  try{await FB.auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL)}catch(e){}
+  FB.auth.onAuthStateChanged(u=>{
+   FB.authReady=true;FB.user=u||null;
+   FB.owner=!!(u&&u.email&&u.email.toLowerCase()===OWNER_EMAIL&&u.emailVerified);
+   if(u&&u.email&&u.email.toLowerCase()!==OWNER_EMAIL){
+    FB.deniedEmail=u.email;FB.auth.signOut().catch(()=>{});return}
+   if(FB.owner&&!FB.adminLoaded){FB.adminLoaded=true;loadAdminApps()}
+   if(parseRoute().parts[0]==="admin")render();
+  });
+  FB.auth.getRedirectResult().catch(e=>{FB.error=friendlyAuthError(e);
+   if(parseRoute().parts[0]==="admin")render()});
+  })();
+  try{await FB.authPromise}catch(e){FB.authPromise=null;FB.authFailed=true;throw e}
+ }
+ return FB;
+}
+function friendlyAuthError(e){
+ const c=(e&&e.code)||"";
+ if(c.includes("popup-closed")||c.includes("cancelled-popup"))return "Sign-in popup was closed. Try again.";
+ if(c.includes("network"))return "Network error — check your internet and try again.";
+ if(c.includes("too-many-requests"))return "Too many attempts. Wait a few minutes and try again.";
+ if(c.includes("unauthorized-domain"))return "This domain is not authorized in Firebase Auth yet (add it in Firebase Console → Authentication → Settings → Authorized domains).";
+ if(c.includes("operation-not-allowed"))return "This sign-in method is not enabled in Firebase Console yet.";
+ return "Sign-in failed. Check the email/password and try again.";
+}
+/* --- whitelist + sanitise anything coming from / going to Firestore --- */
+const APP_FIELDS=["id","slug","name","developer","icon","iconEmoji","color","cover","screenshots","previewVideo","short","description","category","tags","platform","devices","version","releaseDate","size","format","checksum","minReq","recReq","features","install","changelog","downloadUrl","downloadType","status","scheduledAt","featured","seoTitle","seoDesc","views","downloads","ratingSum","ratingCount","order","createdAt","updatedAt","versions"];
+function safeUrl(u,allowDataImage){
+ u=typeof u==="string"?u.trim():"";
+ if(!u)return "";
+ if(/^https:\/\/[^\s"'<>]+$/i.test(u))return u.slice(0,2048);
+ if(/^media\/[^\s"'<>]+$/.test(u))return u.slice(0,512);
+ if(allowDataImage&&/^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/.test(u)&&u.length<=400000)return u;
+ return "";
+}
+const _str=(v,max)=>typeof v==="string"?v.slice(0,max):"";
+const _num=v=>{const n=Number(v);return Number.isFinite(n)&&n>=0?Math.min(n,1e9):0};
+const _strList=(v,maxItems,maxLen)=>Array.isArray(v)?v.filter(x=>typeof x==="string").slice(0,maxItems).map(x=>x.slice(0,maxLen)):[];
+function normalizeApp(docId,d){
+ if(!d||typeof d!=="object")return null;
+ const name=_str(d.name,120).trim();if(!name)return null;
+ const slug=_str(d.slug,120)||slugify(name);
+ const shots=_strList(d.screenshots,8,400000).map(x=>safeUrl(x,true)).filter(Boolean);
+ const versions=Array.isArray(d.versions)?d.versions.slice(0,20).map(v=>({
+  id:_str(v&&v.id,60)||uid(),version:_str(v&&v.version,40),date:_str(v&&v.date,40),
+  size:_str(v&&v.size,40),checksum:_str(v&&v.checksum,128),notes:_str(v&&v.notes,1000),
+  minOS:_str(v&&v.minOS,80),url:safeUrl(v&&v.url),current:!!(v&&v.current)})):[];
+ return{id:docId,slug,name,developer:_str(d.developer,80)||"MD RATUL",
+  icon:safeUrl(d.icon,true),iconEmoji:_str(d.iconEmoji,8)||"📦",
+  color:/^#[0-9a-fA-F]{6},#[0-9a-fA-F]{6}$/.test(d.color||"")?d.color:"#2563eb,#7c3aed",
+  cover:safeUrl(d.cover,true)||shots[0]||"",screenshots:shots,
+  previewVideo:safeUrl(d.previewVideo),short:_str(d.short,300),
+  description:_str(d.description,8000),category:_str(d.category,60)||"Tools",
+  tags:_strList(d.tags,20,40),platform:_str(d.platform,40)||"Android",
+  devices:_str(d.devices,80),version:_str(d.version,40),releaseDate:_str(d.releaseDate,40),
+  size:_str(d.size,40),format:_str(d.format,20)||"APK",checksum:_str(d.checksum,128),
+  minReq:_str(d.minReq,120),recReq:_str(d.recReq,120),features:_strList(d.features,30,200),
+  install:_str(d.install,2000),changelog:_str(d.changelog,2000),
+  downloadUrl:safeUrl(d.downloadUrl),downloadType:d.downloadType==="external"?"external":"direct",
+  status:["draft","scheduled","published","archived"].includes(d.status)?d.status:"draft",
+  scheduledAt:_str(d.scheduledAt,40),featured:!!d.featured,
+  seoTitle:_str(d.seoTitle,160),seoDesc:_str(d.seoDesc,300),
+  views:_num(d.views),downloads:_num(d.downloads),ratingSum:_num(d.ratingSum),
+  ratingCount:_num(d.ratingCount),order:_num(d.order),
+  createdAt:_str(d.createdAt,40),updatedAt:_str(d.updatedAt,40),versions};
+}
+function cloudPayload(a){
+ const n=normalizeApp(a.id,a);if(!n)throw new Error("Invalid app data");
+ /* Firestore docs cap at 1 MiB: drop bulky embedded images first.
+    Real files/media belong on GitHub; paste their https URL instead. */
+ let size=JSON.stringify(n).length;
+ if(size>900000){n.screenshots=n.screenshots.filter(x=>!x.startsWith("data:"));
+  n.cover=n.cover.startsWith("data:")?(n.screenshots[0]||""):n.cover;size=JSON.stringify(n).length}
+ if(size>900000&&n.icon.startsWith("data:")){n.icon="";size=JSON.stringify(n).length}
+ if(size>950000)throw new Error("App metadata too large for Firestore — host images on GitHub and use URLs.");
+ return n;
+}
+function mergeRemoteApps(remote,hidden){
+ const hiddenSet=new Set([...(hidden||[]),...(DB.hiddenSlugs||[])]);
+ const bySlug=new Map(remote.map(a=>[a.slug,a]));
+ const kept=DB.apps.filter(a=>!bySlug.has(a.slug)&&!hiddenSet.has(a.slug));
+ DB.apps=[...remote,...kept].sort((x,y)=>(x.order||0)-(y.order||0));
+ const cats=new Set(DB.categories.map(c=>c.name));
+ remote.forEach(a=>{if(!cats.has(a.category)){cats.add(a.category);
+  DB.categories.push({id:"cat-"+slugify(a.category),name:a.category,slug:slugify(a.category),icon:"📦",enabled:true,order:DB.categories.length})}});
+ DB.tags=[...new Set(DB.apps.flatMap(a=>a.tags))];
+}
+async function fetchHiddenSlugs(){
+ try{const doc=await FB.db.collection("meta").doc("catalog").get();
+  const h=doc.exists?doc.data().hiddenSlugs:null;
+  return Array.isArray(h)?h.filter(x=>typeof x==="string").slice(0,500):[]}
+ catch(e){return[]}
+}
+async function loadPublicApps(){
+ try{
+  await ensureFirebase(false);
+  const [snap,hidden]=await Promise.all([
+   FB.db.collection("apps").where("status","==","published").limit(500).get(),
+   fetchHiddenSlugs()]);
+  if(snap.empty&&!hidden.length)return; /* nothing published yet — seed fallback */
+  const remote=snap.docs.map(d=>normalizeApp(d.id,d.data())).filter(Boolean);
+  mergeRemoteApps(remote,hidden);
+  render();
+ }catch(e){/* offline / rules not deployed yet — seed catalog stays */}
+}
+async function loadAdminApps(){
+ try{
+  await ensureFirebase(true);
+  const [snap,hidden]=await Promise.all([
+   FB.db.collection("apps").limit(500).get(),fetchHiddenSlugs()]);
+  if(!snap.empty){
+   const remote=snap.docs.map(d=>normalizeApp(d.id,d.data())).filter(Boolean);
+   /* owner view: remote wins; local-only apps (not yet synced) are kept */
+   mergeRemoteApps(remote,[]);
+   DB.hiddenSlugs=[...new Set([...(DB.hiddenSlugs||[]),...hidden])];
+  }
+  if(parseRoute().parts[0]==="admin")render();
+ }catch(e){toast("Could not load cloud apps: "+(e.code||e.message))}
+}
+async function cloudSaveApp(app){
+ if(!FB.owner)throw new Error("Owner sign-in required");
+ await ensureFirebase(true);
+ await FB.db.collection("apps").doc(app.id).set(cloudPayload(app));
+ await cloudSaveHidden();
+}
+async function cloudDeleteApp(id){
+ if(!FB.owner)throw new Error("Owner sign-in required");
+ await ensureFirebase(true);
+ await FB.db.collection("apps").doc(id).delete();
+ await cloudSaveHidden();
+}
+async function cloudSaveHidden(){
+ if(!FB.owner)return;
+ await FB.db.collection("meta").doc("catalog")
+  .set({hiddenSlugs:(DB.hiddenSlugs||[]).slice(0,500)},{merge:true});
+}
+function trackHidden(app){
+ const set=new Set(DB.hiddenSlugs||[]);
+ if(app.status==="published")set.delete(app.slug);else set.add(app.slug);
+ DB.hiddenSlugs=[...set].slice(0,500);
+}
+async function syncAllToCloud(){
+ if(!FB.owner)return toast("Owner sign-in required.");
+ if(!confirm("Publish the full catalog ("+DB.apps.length+" apps, metadata only) to Firestore? Files stay on GitHub."))return;
+ try{
+  await ensureFirebase(true);
+  DB.apps.forEach(trackHidden);
+  const batch=FB.db.batch();
+  DB.apps.slice(0,499).forEach(a=>batch.set(FB.db.collection("apps").doc(a.id),cloudPayload(a)));
+  batch.set(FB.db.collection("meta").doc("catalog"),{hiddenSlugs:DB.hiddenSlugs},{merge:true});
+  await batch.commit();save();
+  toast("✅ Catalog synced to Firestore ("+DB.apps.length+" apps)");
+  audit("cloud-sync",DB.apps.length+" apps");
+ }catch(e){toast("Cloud sync failed: "+(e.code||e.message))}
+}
+async function adminGoogleLogin(){
+ FB.error="";FB.deniedEmail="";
+ try{await ensureFirebase(true);
+  const provider=new firebase.auth.GoogleAuthProvider();
+  provider.setCustomParameters({prompt:"select_account"});
+  await FB.auth.signInWithPopup(provider);
+ }catch(e){
+  if(e&&(e.code==="auth/popup-blocked"||e.code==="auth/operation-not-supported-in-this-environment")){
+   try{await FB.auth.signInWithRedirect(new firebase.auth.GoogleAuthProvider());return}catch(e2){e=e2}}
+  FB.error=friendlyAuthError(e);render();
+ }
+}
+async function adminEmailLogin(){
+ FB.error="";FB.deniedEmail="";
+ const email=($("#ad-email").value||"").trim(),pass=$("#ad-pass").value||"";
+ if(!email||!pass){FB.error="Enter email and password.";render();return}
+ try{await ensureFirebase(true);
+  await FB.auth.signInWithEmailAndPassword(email,pass);
+ }catch(e){FB.error=friendlyAuthError(e);render()}
+}
+async function adminVerifyEmail(){
+ try{await FB.user.sendEmailVerification();
+  toast("Verification email sent — open it, then sign in again.")}
+ catch(e){toast(friendlyAuthError(e))}
+}
+async function adminLogout(){
+ try{if(FB.auth)await FB.auth.signOut()}catch(e){}
+ FB.owner=false;FB.user=null;FB.adminLoaded=false;render();
+}
 
 function parseRoute(){const h=location.hash.replace(/^#\/?/,"");const [path,qs]=h.split("?");return{parts:path.split("/").filter(Boolean).map(safeDecode),q:new URLSearchParams(qs||"")}}
 function navHTML(active){
@@ -280,7 +494,7 @@ function detailPage(slug){navHTML("");const a=appBySlug(slug);
  <button class="btn" onclick="toggleFav('${a.id}')">${DB.favorites.includes(a.id)?"♥ Saved":"♡ Favorite"}</button>
  <button class="btn" onclick="shareApp('${esc(a.slug)}')">Share</button>
  <button class="btn" onclick="reportApp('${a.id}')">Report</button></div>
- ${a.downloadUrl?"":`<p class="muted small">Download file is not attached yet — the owner will add it from the admin panel. Clicking Download shows the download-error page and records the click.</p>`}
+ ${a.downloadUrl?"":`<p class="muted small">Download file is not attached yet — the owner will add it soon. Clicking Download shows the download-error page and records the click.</p>`}
  </div></section>
  <section class="section"><h2>Preview</h2>
  <div class="gallery">${videoCard}${shots}</div></section>
@@ -358,7 +572,7 @@ function legalPages(p){
   <p>Facebook: <a href="${esc(s.facebook)}" target="_blank" rel="noopener">${esc(s.facebook)}</a><br>Telegram: <a href="${esc(s.telegram)}" target="_blank" rel="noopener">${esc(s.telegram)}</a><br>TikTok: <a href="${esc(s.tiktok)}" target="_blank" rel="noopener">${esc(s.tiktok)}</a>${s.contactEmail?`<br>Email: ${esc(s.contactEmail)}`:""}</p>
   <label>Your name</label><input id="ct-name"><label>Message</label><textarea id="ct-msg" rows="4"></textarea>
   <p><button class="btn primary" onclick="sendContact()">Send message</button></p>`);
- if(p==="privacy")return staticPage("Privacy Policy",`<p>NEXORA stores favorites, recently viewed apps, searches, reviews and download-click events to run the catalog and show the owner real analytics. In this local build that data stays in your browser; in the Firebase production build it is stored under the owner's Firebase project with strict security rules.</p><p>We do not sell personal data. Reviews and reports are moderated by the owner. You can clear local data from your browser settings at any time.</p>`);
+ if(p==="privacy")return staticPage("Privacy Policy",`<p>NEXORA stores favorites, recently viewed apps, searches, reviews and download-click events to run the catalog and show the owner real analytics. Favorites, reviews and similar data stay in your browser. The public app catalog is read from the owner's Firebase project, protected by strict security rules; only the verified owner can publish or change apps.</p><p>We do not sell personal data. Reviews and reports are moderated by the owner. You can clear local data from your browser settings at any time.</p>`);
  if(p==="terms")return staticPage("Terms and Conditions",`<p>Applications listed here are published by the owner, who must have permission to distribute them. Downloads are provided as-is. You are responsible for checking compatibility with your device before installing.</p><p>Public users may not upload, edit, publish or delete listings.</p>`);
  if(p==="disclaimer")return staticPage("Disclaimer",`<p>File information, sizes and checksums are shown where available. NEXORA does not claim any file is safe or virus-free. Always verify the checksum and install only software you trust.</p>`);
  if(p==="dmca")return staticPage("Copyright / DMCA",`<p>If you believe content here infringes your copyright, contact the owner through the Contact page or use the Report button on the application page with type “Copyright / DMCA”, including the app name, your contact details and proof of ownership.</p><p>Reported content is reviewed and removed where the claim is valid.</p>`);
@@ -372,21 +586,33 @@ function downloadError(slug){navHTML("");const a=appBySlug(slug);
 
 let adminTab="dashboard",editingId=null;
 function adminPage(){navHTML("");
+ if(!FB.auth){
+  if(FB.authFailed)return`<div class="empty"><h1>Owner sign in</h1>
+   <p>Could not load Firebase. Check your internet connection.</p>
+   <p><button class="btn primary" onclick="FB.authFailed=false;render()">Retry</button></p></div>`;
+  ensureFirebase(true).then(()=>{if(parseRoute().parts[0]==="admin")render()})
+  .catch(e=>{if(parseRoute().parts[0]==="admin")render()});
+  return`<div class="empty"><h1>Owner sign in</h1><p>Loading secure sign-in…</p></div>`}
+ if(!FB.authReady)return`<div class="empty"><h1>Owner sign in</h1><p>Checking sign-in…</p></div>`;
+ if(FB.user&&!FB.owner)return`<div style="max-width:440px;margin:40px auto" class="panel"><h1>Verify your email</h1>
+ <p class="muted">Signed in as <b>${esc(FB.user.email||"")}</b>, but this email is not verified yet. Only the verified owner account can manage NEXORA.</p>
+ <p><button class="btn primary" style="width:100%" onclick="adminVerifyEmail()">Send verification email</button></p>
+ <p><button class="btn" style="width:100%" onclick="adminLogout()">Sign out</button></p></div>`;
  if(!isAdmin())return`<div style="max-width:440px;margin:40px auto" class="panel"><h1>Owner sign in</h1>
  <p class="muted">Only the authorized owner can manage NEXORA. Public users can never upload or modify applications.</p>
- <label>Admin password</label><input id="ad-pass" type="password" onkeydown="if(event.key==='Enter')adminLogin()">
- <p><button class="btn primary" style="width:100%" onclick="adminLogin()">Sign in</button></p>
- <p class="muted small">Local demo gate only — default password <b>nexora123</b>, change it in Admin → Settings. Real security requires Firebase Auth + rules (see README).</p></div>`;
+ ${FB.deniedEmail?`<p class="small" style="color:#f87171">⛔ ${esc(FB.deniedEmail)} is not the owner account. Sign in with the owner Google account.</p>`:""}
+ ${FB.error?`<p class="small" style="color:#f87171">${esc(FB.error)}</p>`:""}
+ <p><button class="btn primary" style="width:100%" onclick="adminGoogleLogin()">Continue with Google</button></p>
+ <p class="muted small" style="text-align:center">— or email &amp; password —</p>
+ <label>Email</label><input id="ad-email" type="email" autocomplete="username" placeholder="Owner email">
+ <label>Password</label><input id="ad-pass" type="password" autocomplete="current-password" onkeydown="if(event.key==='Enter')adminEmailLogin()">
+ <p><button class="btn" style="width:100%" onclick="adminEmailLogin()">Sign in with email</button></p>
+ <p class="muted small">Protected by Firebase Authentication. Only the verified owner email is accepted; Firestore rules reject every other account.</p></div>`;
  const tabs=[["dashboard","Dashboard"],["apps","Applications"],["categories","Categories & Tags"],["media","Media Library"],["reviews","Reviews & Reports"],["analytics","Analytics"],["settings","Settings"],["backup","Import / Export"],["logs","Audit Log"]];
  return`<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px"><h1 style="margin:0">Admin Control Center</h1>
  <span><span class="badge pub">${esc(DB.admin.name)}</span> <button class="btn small" onclick="adminLogout()">Sign out</button></span></div>
  <div class="tabs">${tabs.map(t=>`<button class="tab ${adminTab===t[0]?"active":""}" onclick="adminTab='${t[0]}';editingId=null;render()">${t[1]}</button>`).join("")}</div>
  <div style="margin-top:18px">${adminTabHTML()}</div>`}
-function adminLogin(){const p=$("#ad-pass").value;
- if(hashPw(p)===DB.admin.passHash){sessionStorage.setItem("nexora_admin","1");
-  DB.logins.unshift({id:uid(),at:new Date().toISOString(),ok:true});audit("login","Admin signed in");toast("Welcome back");render()}
- else{DB.logins.unshift({id:uid(),at:new Date().toISOString(),ok:false});save();toast("Wrong password")}}
-function adminLogout(){sessionStorage.removeItem("nexora_admin");audit("logout","");render()}
 function adminTabHTML(){
  if(adminTab==="dashboard"){const pub=publishedApps().length,draft=DB.apps.filter(a=>a.status==="draft").length,
   dl=DB.events.filter(e=>e.type==="download_click").length,views=DB.events.filter(e=>e.type==="view").length;
@@ -400,7 +626,10 @@ function adminTabHTML(){
   <div class="kpi"><b>${DB.reviews.filter(r=>r.status==="pending").length}</b><span class="muted">Pending reviews</span></div>
   <div class="kpi"><b>${DB.reports.filter(r=>r.status==="open").length}</b><span class="muted">Open reports</span></div></div>
   <div class="panel"><h3>Most downloaded</h3>${top.map(a=>`<div class="listrow">${iconHTML(a)}<div style="flex:1"><b>${esc(a.name)}</b><div class="muted small">${a.downloads} clicks • ${a.views} views • ${esc(a.status)}</div></div></div>`).join("")}
-  <p class="muted small">Real local events only — no fabricated statistics. Download clicks are not verified completed downloads.</p></div>`}
+  <p class="muted small">Real local events only — no fabricated statistics. Download clicks are not verified completed downloads.</p>
+ <h3>☁️ Cloud catalog (Firestore)</h3>
+ <p class="muted small">App metadata syncs to Firestore when you save. Use this once to publish the full seeded catalog so every visitor sees it. APK/AAB/media files stay on GitHub — paste their Release URL as the Download URL.</p>
+ <p><button class="btn primary" onclick="syncAllToCloud()">Sync full catalog to Firestore</button></p></div>`}
  if(adminTab==="apps")return editingId!==null?appForm(editingId):adminAppsList();
  if(adminTab==="categories")return adminCategories();
  if(adminTab==="media")return adminMedia();
@@ -424,9 +653,13 @@ function adminAppsList(){const q=(window._aq||"").toLowerCase(),st=window._ast||
  <button class="btn small" onclick="setStatus('${a.id}','${a.status==="published"?"draft":"published"}')">${a.status==="published"?"Unpublish":"Publish"}</button>
  <button class="btn small" onclick="setStatus('${a.id}','archived')">Archive</button>
  <button class="btn small danger" onclick="deleteApp('${a.id}')">Delete</button></span></div>`).join("")||'<div class="empty">No applications match.</div>'}`}
-function setStatus(id,st){const a=DB.apps.find(x=>x.id===id);a.status=st;a.updatedAt=new Date().toISOString();save();audit("status",a.name+" → "+st);toast(a.name+" → "+st);render()}
-function deleteApp(id){const a=DB.apps.find(x=>x.id===id);if(!confirm("Delete "+a.name+" permanently?"))return;
- DB.apps=DB.apps.filter(x=>x.id!==id);save();audit("delete",a.name);toast("Deleted");render()}
+async function setStatus(id,st){const a=DB.apps.find(x=>x.id===id);a.status=st;a.updatedAt=new Date().toISOString();trackHidden(a);save();audit("status",a.name+" → "+st);render();
+ try{await cloudSaveApp(a);toast(a.name+" → "+st+" (synced ☁️)")}catch(e){toast("Saved locally — cloud sync failed: "+(e.code||e.message))}}
+async function deleteApp(id){const a=DB.apps.find(x=>x.id===id);if(!confirm("Delete "+a.name+" permanently?"))return;
+ DB.apps=DB.apps.filter(x=>x.id!==id);
+ if(!DB.hiddenSlugs.includes(a.slug))DB.hiddenSlugs.push(a.slug);
+ save();audit("delete",a.name);render();
+ try{await cloudDeleteApp(id);toast("Deleted (synced ☁️)")}catch(e){toast("Deleted locally — cloud sync failed: "+(e.code||e.message))}}
 
 function appForm(id){const isNew=id==="new";
  const a=isNew?{name:"",developer:"MD RATUL",iconEmoji:"📦",color:"#2563eb,#7c3aed",short:"",description:"",category:DB.categories[0]?.name||"Tools",
@@ -458,7 +691,7 @@ function appForm(id){const isNew=id==="new";
  <label>Installation instructions</label><textarea id="f-install" rows="2">${esc(a.install)}</textarea>
  <label>Changelog / release notes</label><textarea id="f-changelog" rows="2">${esc(a.changelog)}</textarea>
  <h3>Upload release file</h3>
- <p class="muted small">Allowed: ${esc(DB.settings.allowedExt)} • Max ${DB.settings.maxUploadMB} MB. Local build validates + hashes the file and stores metadata; the file itself must be hosted (Firebase Storage / GitHub Releases) and its URL pasted above. Never promise unlimited storage.</p>
+ <p class="muted small">Allowed: ${esc(DB.settings.allowedExt)} • Max ${DB.settings.maxUploadMB} MB. This validates + hashes the file and stores metadata in Firestore; the file itself must be hosted on GitHub Releases (Firebase Storage is not free) and its URL pasted above.</p>
  <input type="file" id="up-file" accept=".apk,.aab,.xapk,.exe,.zip,.html" onchange="onReleaseFileSelect(this)">
  <p class="small muted">📱 APK / AAB সিলেক্ট করলেই অ্যাপের আসল লোগো (launcher icon) অটোমেটিক বের করে নিচে বসিয়ে দেবে — আলাদা করে লোগো আপলোড লাগবে না। AAB হলো Play Store-এর ফাইল, ফোনে সরাসরি ইনস্টল হয় না।</p>
  <div id="apk-icon-preview" style="display:flex;gap:12px;align-items:center;margin:8px 0">${a.icon?`<img src="${esc(a.icon)}" alt="App logo" style="width:72px;height:72px;border-radius:18px;object-fit:cover"><span class="small muted">Current logo — APK/AAB সিলেক্ট করলে নতুন লোগো দিয়ে বদলে যাবে।</span>`:`<span class="small muted">No logo yet — APK/AAB সিলেক্ট করলেই লোগো অটো আসবে।</span>`}</div>
@@ -587,11 +820,15 @@ function addVersion(appId){const a=DB.apps.find(x=>x.id===appId),num=$("#nv-num"
  a.versions.forEach(v=>v.current=false);
  a.versions.unshift({id:uid(),version:num,date:today(),size:$("#f-size").value,checksum:$("#f-checksum").value,notes:$("#nv-notes").value,minOS:a.minReq,url:$("#nv-url").value.trim(),current:true});
  a.version=num;a.releaseDate=today();a.changelog=$("#nv-notes").value;if($("#nv-url").value.trim())a.downloadUrl=$("#nv-url").value.trim();
- a.updatedAt=new Date().toISOString();save();audit("version",a.name+" v"+num);toast("Version v"+num+" published");render()}
+ a.updatedAt=new Date().toISOString();save();audit("version",a.name+" v"+num);render();
+ cloudSaveApp(a).then(()=>toast("Version v"+num+" published (synced ☁️)"))
+ .catch(e=>toast("Saved locally — cloud sync failed: "+(e.code||e.message)))}
 function rollbackVersion(appId,vid){const a=DB.apps.find(x=>x.id===appId),v=a.versions.find(x=>x.id===vid);
  a.versions.forEach(x=>x.current=x.id===vid);a.version=v.version;if(v.url)a.downloadUrl=v.url;
- a.updatedAt=new Date().toISOString();save();audit("rollback",a.name+" → v"+v.version);toast("Rolled back to v"+v.version);render()}
-function saveApp(id){const g=k=>document.getElementById("f-"+k).value.trim();
+ a.updatedAt=new Date().toISOString();save();audit("rollback",a.name+" → v"+v.version);render();
+ cloudSaveApp(a).then(()=>toast("Rolled back to v"+v.version+" (synced ☁️)"))
+ .catch(e=>toast("Saved locally — cloud sync failed: "+(e.code||e.message)))}
+async function saveApp(id){const g=k=>document.getElementById("f-"+k).value.trim();
  const name=g("name");if(!name)return toast("App name is required.");
  const data={name,developer:g("developer"),iconEmoji:g("iconEmoji")||"📦",color:g("color"),category:g("category"),platform:g("platform"),
  tags:g("tags").split(",").map(s=>s.trim()).filter(Boolean),devices:g("devices"),version:g("version"),releaseDate:g("releaseDate")||today(),
@@ -607,7 +844,12 @@ function saveApp(id){const g=k=>document.getElementById("f-"+k).value.trim();
    versions:[{id:uid(),version:data.version,date:data.releaseDate,size:data.size,checksum:data.checksum,notes:data.changelog,minOS:data.minReq,url:data.downloadUrl,current:true}],...data});
   audit("create",name)}
  else{const a=DB.apps.find(x=>x.id===id);Object.assign(a,data);a.slug=slugify(name);a.updatedAt=new Date().toISOString();audit("edit",name)}
- DB.tags=[...new Set(DB.apps.flatMap(a=>a.tags))];save();editingId=null;toast("Saved: "+name);render()}
+ DB.tags=[...new Set(DB.apps.flatMap(a=>a.tags))];
+ const saved=DB.apps.find(a=>a.slug===slugify(name));
+ if(saved)trackHidden(saved);
+ save();editingId=null;render();
+ try{await cloudSaveApp(saved);toast("Saved + synced ☁️: "+name)}
+ catch(e){toast("Saved locally — cloud sync failed: "+(e.code||e.message))}}
 
 function adminCategories(){return`<div class="panel"><h3>Categories</h3>
  ${DB.categories.sort((a,b)=>a.order-b.order).map(c=>`<div class="listrow"><span style="font-size:24px">${esc(c.icon)}</span>
@@ -665,7 +907,7 @@ function adminAnalytics(){const now=Date.now(),day=864e5;
  <div class="bars">${perDay.map(x=>`<i title="${x[0]}: ${x[1]}" style="height:${Math.max(3,x[1]/max*100)}%"></i>`).join("")}</div>
  <h3>Clicks by category</h3>${Object.entries(byCat).map(([k,v])=>`<p>${esc(k)} — <b>${v}</b></p>`).join("")||'<p class="muted">No download clicks yet.</p>'}
  <h3>Storage / quota</h3><p class="muted">Local data size: ${(JSON.stringify(DB).length/1024).toFixed(1)} KB in browser storage.
- Production quota depends on your Firebase plan — check Firebase Console for Storage/Firestore usage and set billing alerts there. NEXORA cannot verify completed external downloads, only clicks.</p></div>`}
+ App metadata lives in Firestore (free Spark plan); files live on GitHub. Check Firebase Console for Firestore usage and keep billing alerts on if you ever upgrade. NEXORA cannot verify completed external downloads, only clicks.</p></div>`}
 function adminSettings(){const s=DB.settings;const f=(l,k)=>`<div><label>${l}</label><input id="s-${k}" value="${esc(s[k]??"")}"></div>`;
  return`<div class="panel"><h3>Website settings</h3><div class="formgrid">
  ${f("Site name","siteName")}${f("Tagline","tagline")}${f("Contact email","contactEmail")}
@@ -676,18 +918,13 @@ function adminSettings(){const s=DB.settings;const f=(l,k)=>`<div><label>${l}</l
  ${f("Max upload MB","maxUploadMB")}${f("Allowed extensions","allowedExt")}
  </div><label>About text</label><textarea id="s-about" rows="3">${esc(s.about)}</textarea>
  <p><button class="btn primary" onclick="saveSettings()">Save settings</button></p>
- <h3>Admin profile &amp; password</h3>
- <div class="formgrid"><div><label>Admin name</label><input id="s-adminname" value="${esc(DB.admin.name)}"></div>
- <div><label>New password (leave empty to keep)</label><input id="s-newpass" type="password"></div></div>
- <p><button class="btn" onclick="saveAdminProfile()">Save profile / password</button></p>
- <p class="muted small">Production: use Firebase Authentication (email/password + optional 2FA) and enforce owner-only writes in Firestore/Storage rules — see README.</p></div>`}
+ <h3>Owner account</h3>
+ <p class="muted small">Signed in as <b>${esc(FB.user?FB.user.email:"")}</b> via Firebase Authentication. There is no website password to change here — manage the account password/2FA in your Google account. Only the verified owner email can write to Firestore; everyone else is rejected by security rules.</p>
+ <p class="muted small">Settings, categories, reviews and analytics on this page are stored in this browser only. App metadata syncs to Firestore; files are hosted on GitHub.</p></div>`}
 function saveSettings(){["siteName","tagline","contactEmail","facebook","telegram","tiktok","announcement","allowedExt"].forEach(k=>DB.settings[k]=$("#s-"+k).value.trim());
  DB.settings.about=$("#s-about").value.trim();DB.settings.maintenance=!!$("#s-maintenance").value;
  DB.settings.allowReviews=!!$("#s-allowReviews").value;DB.settings.maxUploadMB=Math.max(1,+$("#s-maxUploadMB").value||200);
  save();audit("settings","");toast("Settings saved");render()}
-function saveAdminProfile(){DB.admin.name=$("#s-adminname").value.trim()||DB.admin.name;
- const p=$("#s-newpass").value;if(p){if(p.length<8)return toast("Password must be at least 8 characters.");DB.admin.passHash=hashPw(p)}
- save();audit("profile","");toast("Profile saved");render()}
 function adminBackup(){return`<div class="panel"><h3>Backup, import &amp; export</h3>
  <p class="muted">Export downloads the full catalog + settings as JSON (metadata backup). Import replaces current data — export first.</p>
  <p style="display:flex;gap:9px;flex-wrap:wrap">
@@ -696,7 +933,7 @@ function adminBackup(){return`<div class="panel"><h3>Backup, import &amp; export
  <label>Import backup JSON</label><input type="file" id="imp-file" accept=".json,application/json">
  <p><button class="btn" onclick="importJSON()">Import &amp; replace data</button></p>
  <h3>Danger zone</h3><p><button class="btn danger" onclick="resetDemo()">Reset to seeded catalog</button></p>
- <p class="muted small">Production backup: Firestore export + Storage backup on a schedule, with restore tests — see README. A backup is only real after a tested restore.</p></div>`}
+ <p class="muted small">Cloud backup: export this JSON regularly and keep GitHub Release files. Import/reset affect this browser only until you sync the catalog to Firestore again.</p></div>`}
 function downloadText(name,text,type){const a=document.createElement("a");
  a.href=URL.createObjectURL(new Blob([text],{type:type||"text/plain"}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
 function exportJSON(){downloadText("nexora-backup-"+today()+".json",JSON.stringify(DB,null,2),"application/json");audit("export","backup")}
@@ -707,7 +944,7 @@ function exportSitemap(){const base=location.href.split("#")[0];
 function importJSON(){const file=$("#imp-file").files[0];if(!file)return toast("Choose a backup JSON file.");
  if(!confirm("Replace ALL current data with this backup?"))return;
  file.text().then(t=>{const data=JSON.parse(t);if(!data.apps||!data.settings)throw new Error("Not a NEXORA backup");
-  DB=data;save();audit("import","backup");toast("Import complete");render()}).catch(e=>toast("Import failed: "+e.message))}
+  DB=data;if(DB.admin)delete DB.admin.passHash;if(!Array.isArray(DB.hiddenSlugs))DB.hiddenSlugs=[];save();audit("import","backup");toast("Import complete");render()}).catch(e=>toast("Import failed: "+e.message))}
 function resetDemo(){if(!confirm("Reset everything to the seeded 12-app catalog?"))return;
  DB=seedDB();save();toast("Catalog reset");render()}
 
@@ -737,6 +974,10 @@ window.addEventListener("offline",()=>toast("You are offline — browsing cached
 if("serviceWorker" in navigator&&location.protocol.startsWith("http")){
  navigator.serviceWorker.register("sw.js").catch(()=>{/* sw.js ships with hosting; see README */});}
 save();render();
+/* Lazy Firebase: public catalog upgrade after first paint; auth only on #/admin */
+if(parseRoute().parts[0]==="admin"){ensureFirebase(true).catch(()=>{})}
+else if("requestIdleCallback" in window)requestIdleCallback(()=>loadPublicApps(),{timeout:2500});
+else setTimeout(loadPublicApps,600);
 </script>
 </body>
 </html>
