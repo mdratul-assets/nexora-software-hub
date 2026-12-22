@@ -202,7 +202,14 @@ footer{border-top:1px solid var(--line)}
 .toast{border-color:#ec4899;box-shadow:0 14px 36px rgba(0,0,0,.4)}
 .announce{background:linear-gradient(90deg,#f97316,#ec4899,#a855f7)}
 .progress i,.bars i{background:linear-gradient(90deg,#f97316,#ec4899,#a855f7)}
-@media(max-width:760px){.grid{grid-template-columns:repeat(2,1fr);gap:12px}.card{padding:13px}.searchbar .btn.primary{padding:0 16px}.hero{border-radius:20px}}
+.devcard{display:flex;gap:20px;align-items:center;flex-wrap:wrap;background:linear-gradient(135deg,rgba(249,115,22,.16),rgba(236,72,153,.14),rgba(168,85,247,.16)),var(--card);border:1px solid var(--line);border-top:4px solid #ec4899;border-radius:20px;padding:22px;margin:18px 0;box-shadow:0 16px 38px rgba(0,0,0,.3)}
+.devcard img{width:132px;height:132px;object-fit:cover;border-radius:50%;border:4px solid transparent;background:linear-gradient(var(--card),var(--card)) padding-box,linear-gradient(135deg,#f97316,#ec4899,#a855f7) border-box;box-shadow:0 12px 30px rgba(236,72,153,.35)}
+.devcard h2{margin:0 0 4px;font-size:28px}.devcard .devrole{font-weight:800;background:linear-gradient(90deg,#f97316,#ec4899,#a855f7);-webkit-background-clip:text;background-clip:text;color:transparent;text-transform:uppercase;letter-spacing:.08em;font-size:13px}
+.devcard p{margin:8px 0 14px;max-width:560px}.devbtns{display:flex;gap:10px;flex-wrap:wrap}
+.devbtns a{border:0;color:#fff;font-weight:800;text-transform:uppercase;letter-spacing:.04em}
+.devbtns .fb{background:linear-gradient(90deg,#1877f2,#0ea5e9);box-shadow:0 8px 22px rgba(24,119,242,.4)}
+.devbtns .tg{background:linear-gradient(90deg,#229ed9,#14b8a6);box-shadow:0 8px 22px rgba(34,158,217,.4)}
+@media(max-width:760px){.grid{grid-template-columns:repeat(2,1fr);gap:12px}.card{padding:13px}.searchbar .btn.primary{padding:0 16px}.hero{border-radius:20px}.devcard{justify-content:center;text-align:center}.devbtns{justify-content:center}}
 </style>
 </head>
 <body>
@@ -537,7 +544,7 @@ function closeModal(){$("#overlay").innerHTML="";document.onkeydown=null}
 function staticPage(title,body,active){navHTML(active||title);return`<h1>${esc(title)}</h1><div class="panel">${body}</div>`}
 function legalPages(p){
  const s=DB.settings;
- if(p==="about")return staticPage("About",`<p>${esc(s.about)}</p><p>Only the authorized owner can create, upload, edit, publish or delete listings. Public visitors can browse, search, view details and download published applications.</p>`);
+ if(p==="about")return staticPage("About",`<p>${esc(s.about)}</p><div class="devcard"><img src="media/developer.jpg" alt="MD RATUL" loading="lazy" onerror="this.style.display='none'"><div><div class="devrole">Developer &amp; Owner</div><h2>MD RATUL</h2><p>Creator of NEXORA Software Hub and all the apps published here. Follow MD RATUL on Facebook and Telegram for new apps, updates and support.</p><div class="devbtns"><a class="btn fb" href="https://facebook.com/md.roy.419607" target="_blank" rel="noopener">Facebook</a><a class="btn tg" href="https://t.me/black8697" target="_blank" rel="noopener">Telegram</a></div></div></div><p>Only the authorized owner can create, upload, edit, publish or delete listings. Public visitors can browse, search, view details and download published applications.</p>`);
  if(p==="contact")return staticPage("Contact / Support",`
   <p>Facebook: <a href="${esc(s.facebook)}" target="_blank" rel="noopener">${esc(s.facebook)}</a><br>Telegram: <a href="${esc(s.telegram)}" target="_blank" rel="noopener">${esc(s.telegram)}</a><br>TikTok: <a href="${esc(s.tiktok)}" target="_blank" rel="noopener">${esc(s.tiktok)}</a>${s.contactEmail?`<br>Email: ${esc(s.contactEmail)}`:""}</p>
   <label>Your name</label><input id="ct-name"><label>Message</label><textarea id="ct-msg" rows="4"></textarea>
