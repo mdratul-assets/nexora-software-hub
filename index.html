@@ -144,7 +144,7 @@ const DOWNLOAD_URLS={"rocketshare":"https://github.com/mdratul-assets/nexora-sof
 function seedDB(){
  const cats=["AI","VPN","Chat","Tools","Education","Media"].map((n,i)=>({id:"cat"+i,name:n,slug:slugify(n),icon:["🤖","🛡️","💬","🧰","🎓","🎬"][i],enabled:true,order:i}));
  const apps=SEED_APPS.map((a,i)=>{const id="app"+(i+1);const isUcep=a[0]==="UCEP Plumbing";const sl=slugify(a[0]);
-  return{id,slug:sl,name:a[0],developer:"MD RATUL",icon:"",iconEmoji:a[2],color:a[3],cover:"media/"+sl+"/preview-1.jpg",screenshots:[1,2,3,4].map(n=>"media/"+sl+"/preview-"+n+".jpg"),previewVideo:"media/"+sl+"/feature.mp4",
+  return{id,slug:sl,name:a[0],developer:"MD RATUL",icon:"media/"+sl+"/logo.png",iconEmoji:a[2],color:a[3],cover:"media/"+sl+"/preview-1.jpg",screenshots:[1,2,3,4].map(n=>"media/"+sl+"/preview-"+n+".jpg"),previewVideo:"media/"+sl+"/feature.mp4",
   short:a[4],description:a[5],category:a[1],tags:a[9].split(","),platform:a[8].includes("Web")?"Web App":"Android",devices:a[8],
   version:a[6],releaseDate:"2026-12-16",size:"",format:a[7],checksum:"",minReq:a[8],recReq:"2 GB RAM or more",
   features:["Made by MD RATUL","Bangla + English where applicable","Regular updates from the owner"],install:"Download the file, allow install from your browser if Android asks, then open the app.",
@@ -159,7 +159,7 @@ function seedDB(){
 }
 let DB;
 try{DB=JSON.parse(localStorage.getItem("nexora_db_v1"))||seedDB()}catch(e){DB=seedDB()}
-DB.apps.forEach(a=>{if(SEED_APPS.some(x=>slugify(x[0])===a.slug)&&(!a.previewVideo||!(a.screenshots||[]).some(s=>String(s).includes("media/")))){a.screenshots=[1,2,3,4].map(n=>"media/"+a.slug+"/preview-"+n+".jpg");a.previewVideo="media/"+a.slug+"/feature.mp4";a.cover=a.screenshots[0]}const du=DOWNLOAD_URLS[a.slug];if(du&&SEED_APPS.some(x=>slugify(x[0])===a.slug)){if(!a.downloadUrl)a.downloadUrl=du;(a.versions||[]).forEach(v=>{if(v.current&&!v.url)v.url=du})}});
+DB.apps.forEach(a=>{if(SEED_APPS.some(x=>slugify(x[0])===a.slug)&&(!a.previewVideo||!(a.screenshots||[]).some(s=>String(s).includes("media/")))){a.screenshots=[1,2,3,4].map(n=>"media/"+a.slug+"/preview-"+n+".jpg");a.previewVideo="media/"+a.slug+"/feature.mp4";a.cover=a.screenshots[0]}if(SEED_APPS.some(x=>slugify(x[0])===a.slug)&&!a.icon)a.icon="media/"+a.slug+"/logo.png";const du=DOWNLOAD_URLS[a.slug];if(du&&SEED_APPS.some(x=>slugify(x[0])===a.slug)){if(!a.downloadUrl)a.downloadUrl=du;(a.versions||[]).forEach(v=>{if(v.current&&!v.url)v.url=du})}});
 function save(){try{localStorage.setItem("nexora_db_v1",JSON.stringify(DB))}catch(e){toast("Storage full — export a backup and remove large media.")}}
 function audit(action,detail){DB.audit.unshift({id:uid(),at:new Date().toISOString(),action,detail:detail||""});DB.audit=DB.audit.slice(0,300);save()}
 function isAdmin(){return sessionStorage.getItem("nexora_admin")==="1"}
