@@ -138,6 +138,71 @@ footer{border-top:1px solid rgba(255,46,166,.45)}
 .toast{border-color:var(--purple);box-shadow:0 0 24px rgba(255,46,166,.45)}
 .announce{background:linear-gradient(90deg,#00c2ff,var(--purple))}
 .progress i,.bars i{background:linear-gradient(90deg,var(--cyan),var(--purple))}
+
+/* Design: Aptoide colorful (best-design-3) */
+:root{--bg:#14102e;--bg2:#1a1540;--card:#211b4a;--card2:#2a2260;--text:#fff;--muted:#c9c3f5;--line:#38306e;--purple:#a855f7;--blue:#7c3aed;--cyan:#22d3ee;--radius:16px}
+html[data-theme=light]{--bg:#f5f3ff;--bg2:#ede9ff;--card:#fff;--card2:#f1edff;--text:#1e1b3a;--muted:#5f5890;--line:#ddd6fe}
+body{background:radial-gradient(900px 500px at 85% -10%,rgba(168,85,247,.35),transparent),radial-gradient(700px 420px at 0 0,rgba(249,115,22,.22),transparent),var(--bg)}
+header{background:linear-gradient(90deg,#f97316,#ec4899 55%,#a855f7);border-bottom:0;box-shadow:0 8px 28px rgba(236,72,153,.35)}
+.logo{background:none;-webkit-text-fill-color:#fff;color:#fff;filter:none}
+.logo small{color:#ffe4f1;-webkit-text-fill-color:#ffe4f1}
+.navlinks a{color:#ffe9f5;font-weight:600}
+.navlinks a:hover,.navlinks a.active{background:rgba(255,255,255,.22);color:#fff;box-shadow:none}
+.iconbtn{background:rgba(255,255,255,.2);border-color:rgba(255,255,255,.4);color:#fff;box-shadow:none}
+.hero{border:0;border-radius:24px;background:linear-gradient(120deg,#f97316,#ec4899 55%,#a855f7);box-shadow:0 18px 44px rgba(236,72,153,.35);color:#fff}
+.hero h1{color:#fff;text-shadow:none}.hero p{color:#ffe9f5}.hero .muted{color:#ffe4f1}
+.hero .badge{background:rgba(255,255,255,.22);border-color:rgba(255,255,255,.45);color:#fff}
+.searchbar{max-width:820px}
+.searchbar:before{content:"🔍";text-shadow:none;font-size:15px;left:16px}
+.searchbar input{background:#fff;border:0;color:#1e1b3a;border-radius:999px;padding:14px 18px 14px 44px;font-family:inherit;box-shadow:0 10px 26px rgba(0,0,0,.22)}
+.searchbar input::placeholder{color:#8a84b8}
+.searchbar .btn.primary{background:#171233;border-radius:999px;padding:0 26px;box-shadow:0 10px 26px rgba(0,0,0,.28);text-transform:uppercase}
+.sectionhead h2{color:var(--text);text-shadow:none}
+.sectionhead h2:after{background:linear-gradient(90deg,#f97316,#ec4899,#a855f7);box-shadow:none;width:72px;border-radius:99px}
+.chips{gap:10px;padding:8px 0}
+.chip{border:0;color:#fff;font-weight:800;padding:13px 20px;border-radius:14px;background:#7c3aed;box-shadow:0 8px 20px rgba(0,0,0,.22)}
+.chip:nth-child(8n+1){background:linear-gradient(135deg,#14b8a6,#0d9488)}
+.chip:nth-child(8n+2){background:linear-gradient(135deg,#8b5cf6,#7c3aed)}
+.chip:nth-child(8n+3){background:linear-gradient(135deg,#ec4899,#db2777)}
+.chip:nth-child(8n+4){background:linear-gradient(135deg,#f59e0b,#d97706)}
+.chip:nth-child(8n+5){background:linear-gradient(135deg,#22c55e,#16a34a)}
+.chip:nth-child(8n+6){background:linear-gradient(135deg,#0ea5e9,#0284c7)}
+.chip:nth-child(8n+7){background:linear-gradient(135deg,#ef4444,#dc2626)}
+.chip:nth-child(8n){background:linear-gradient(135deg,#6366f1,#4f46e5)}
+.chip.active{outline:3px solid #fff;outline-offset:2px;box-shadow:0 10px 24px rgba(0,0,0,.3)}
+.card,.listrow,.panel,.detailhero,details,.modalbox{background:var(--card);border:1px solid var(--line);box-shadow:0 12px 30px rgba(0,0,0,.22)}
+.card{border-top:4px solid #f97316;display:flex;flex-direction:column}
+.card:nth-child(8n+2){border-top-color:#a855f7}.card:nth-child(8n+3){border-top-color:#ec4899}
+.card:nth-child(8n+4){border-top-color:#14b8a6}.card:nth-child(8n+5){border-top-color:#f59e0b}
+.card:nth-child(8n+6){border-top-color:#0ea5e9}.card:nth-child(8n+7){border-top-color:#22c55e}
+.card:nth-child(8n){border-top-color:#6366f1}
+.card:hover{transform:translateY(-4px);border-color:var(--line);box-shadow:0 18px 38px rgba(0,0,0,.32)}
+.card .btn.primary{flex:1;background:linear-gradient(90deg,#f97316,#ea580c);box-shadow:0 8px 20px rgba(249,115,22,.35);text-transform:uppercase;letter-spacing:.04em}
+.card:nth-child(8n+2) .btn.primary{background:linear-gradient(90deg,#a855f7,#7c3aed);box-shadow:0 8px 20px rgba(168,85,247,.35)}
+.card:nth-child(8n+3) .btn.primary{background:linear-gradient(90deg,#ec4899,#db2777);box-shadow:0 8px 20px rgba(236,72,153,.35)}
+.card:nth-child(8n+4) .btn.primary{background:linear-gradient(90deg,#14b8a6,#0d9488);box-shadow:0 8px 20px rgba(20,184,166,.35)}
+.card:nth-child(8n+5) .btn.primary{background:linear-gradient(90deg,#f59e0b,#d97706);box-shadow:0 8px 20px rgba(245,158,11,.35)}
+.card:nth-child(8n+6) .btn.primary{background:linear-gradient(90deg,#0ea5e9,#0284c7);box-shadow:0 8px 20px rgba(14,165,233,.35)}
+.card:nth-child(8n+7) .btn.primary{background:linear-gradient(90deg,#22c55e,#16a34a);box-shadow:0 8px 20px rgba(34,197,94,.35)}
+.card:nth-child(8n) .btn.primary{background:linear-gradient(90deg,#6366f1,#4f46e5);box-shadow:0 8px 20px rgba(99,102,241,.35)}
+.btn{border-color:var(--line);background:var(--card2);box-shadow:none}
+.btn.primary{background:linear-gradient(90deg,#f97316,#ec4899,#a855f7);box-shadow:0 8px 22px rgba(236,72,153,.35)}
+.btn.green{background:linear-gradient(90deg,#f97316,#ec4899);color:#fff;box-shadow:0 10px 26px rgba(236,72,153,.4);text-transform:uppercase}
+.appicon{border:0;box-shadow:0 10px 24px rgba(0,0,0,.3)}
+.badge{border-color:var(--line);color:var(--muted);background:var(--card2)}
+.tab{border:0;background:var(--card2);color:var(--muted);font-weight:700}
+.tab.active{background:linear-gradient(90deg,#f97316,#ec4899,#a855f7);color:#fff;box-shadow:0 8px 20px rgba(236,72,153,.35)}
+input,select,textarea{border-color:var(--line);border-radius:14px}
+input:focus,select:focus,textarea:focus{outline:2px solid #ec4899;box-shadow:0 0 0 4px rgba(236,72,153,.18)}
+.shot,.psvideo,.video{border:1px solid var(--line);box-shadow:0 14px 34px rgba(0,0,0,.3)}
+.psplay b{border-color:#fff;box-shadow:0 10px 28px rgba(0,0,0,.45)}
+.bottomnav{background:color-mix(in srgb,var(--bg2) 96%,transparent);border-top:1px solid var(--line);box-shadow:0 -8px 28px rgba(0,0,0,.3)}
+.bottomnav a.active{color:#f97316;text-shadow:none;font-weight:800}
+footer{border-top:1px solid var(--line)}
+.toast{border-color:#ec4899;box-shadow:0 14px 36px rgba(0,0,0,.4)}
+.announce{background:linear-gradient(90deg,#f97316,#ec4899,#a855f7)}
+.progress i,.bars i{background:linear-gradient(90deg,#f97316,#ec4899,#a855f7)}
+@media(max-width:760px){.grid{grid-template-columns:repeat(2,1fr);gap:12px}.card{padding:13px}.searchbar .btn.primary{padding:0 16px}.hero{border-radius:20px}}
 </style>
 </head>
 <body>
@@ -218,7 +283,7 @@ function iconHTML(a,cls){return a.icon?`<img class="appicon" style="object-fit:c
 function card(a){return`<article class="card">${iconHTML(a)}<h3><a href="#/app/${encodeURIComponent(a.slug)}">${esc(a.name)}</a></h3>
 <div class="muted small">${esc(a.category)} • v${esc(a.version)}</div><div class="small">${stars(a)}</div>
 <p class="muted small">${esc(a.short)}</p>
-<div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn small primary" href="#/app/${encodeURIComponent(a.slug)}">View</a>
+<div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn small primary" href="#/app/${encodeURIComponent(a.slug)}">GET • FREE</a>
 <button class="btn small" onclick="toggleFav('${a.id}')">${DB.favorites.includes(a.id)?"♥ Saved":"♡ Save"}</button></div></article>`}
 function section(title,apps,link){if(!apps.length)return"";return`<section class="section"><div class="sectionhead"><h2>${esc(title)}</h2>${link?`<a class="muted" href="${link}">More →</a>`:""}</div><div class="grid">${apps.map(card).join("")}</div></section>`}
 function toggleFav(id){const i=DB.favorites.indexOf(id);i>=0?DB.favorites.splice(i,1):DB.favorites.push(id);save();toast(i>=0?"Removed from favorites":"Saved to favorites");render()}
@@ -358,7 +423,7 @@ function explorePage(q){navHTML("Explore");const pub=publishedApps();
  <select aria-label="Sort" onchange="_upd('sort',this.value)">${[["newest","Newest"],["updated","Recently updated"],["popular","Most downloaded"],["name","Name A–Z"]].map(s=>`<option value="${s[0]}" ${sort===s[0]?"selected":""}>${s[1]}</option>`).join("")}</select>
  <select aria-label="View" onchange="_upd('view',this.value)"><option value="grid" ${view==="grid"?"selected":""}>Grid view</option><option value="list" ${view==="list"?"selected":""}>List view</option></select></div>
  <div class="chips"><button class="chip ${!cat?"active":""}" onclick="_upd('cat','')">All</button>${DB.categories.filter(c=>c.enabled).map(c=>`<button class="chip ${cat===c.name?"active":""}" onclick="_upd('cat','${esc(c.name)}')">${esc(c.icon)} ${esc(c.name)}</button>`).join("")}</div>
- ${slice.length?(view==="grid"?`<div class="grid">${slice.map(card).join("")}</div>`:slice.map(a=>`<div class="listrow">${iconHTML(a)}<div style="flex:1"><b><a href="#/app/${encodeURIComponent(a.slug)}">${esc(a.name)}</a></b><div class="muted small">${stars(a)} • ${esc(a.category)} • v${esc(a.version)} • ${esc(a.platform)}</div><div class="muted small">${esc(a.short)}</div></div><a class="btn small primary" href="#/app/${encodeURIComponent(a.slug)}">View</a></div>`).join("")):`<div class="empty">No apps match these filters.</div>`}
+ ${slice.length?(view==="grid"?`<div class="grid">${slice.map(card).join("")}</div>`:slice.map(a=>`<div class="listrow">${iconHTML(a)}<div style="flex:1"><b><a href="#/app/${encodeURIComponent(a.slug)}">${esc(a.name)}</a></b><div class="muted small">${stars(a)} • ${esc(a.category)} • v${esc(a.version)} • ${esc(a.platform)}</div><div class="muted small">${esc(a.short)}</div></div><a class="btn small primary" href="#/app/${encodeURIComponent(a.slug)}">GET • FREE</a></div>`).join("")):`<div class="empty">No apps match these filters.</div>`}
  <div style="display:flex;gap:8px;justify-content:center;margin-top:22px"><button class="btn small" ${page<=1?"disabled":""} onclick="location.hash='#/explore?${esc(new URLSearchParams({...Object.fromEntries(q),page:page-1}).toString())}'">← Prev</button><span class="badge">Page ${page} / ${pages}</span><button class="btn small" ${page>=pages?"disabled":""} onclick="location.hash='#/explore?${esc(new URLSearchParams({...Object.fromEntries(q),page:page+1}).toString())}'">Next →</button></div>`}
 function categoriesPage(){navHTML("Categories");const pub=publishedApps();
  return`<h1>Categories</h1><div class="grid">${DB.categories.filter(c=>c.enabled).sort((a,b)=>a.order-b.order).map(c=>{const n=pub.filter(a=>a.category===c.name).length;
