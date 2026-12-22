@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NEXORA Software Hub — Download Apps by MD RATUL</title>
+<meta name="description" content="NEXORA Software Hub: owner-controlled software marketplace. Browse, search and download published applications by MD RATUL.">
+<meta name="keywords" content="NEXORA,MD RATUL,apps,download,software hub,Android apps">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="./index.html">
+<meta property="og:title" content="NEXORA Software Hub">
+<meta property="og:description" content="Browse and download published applications.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0b1026">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"NEXORA Software Hub","potentialAction":{"@type":"SearchAction","target":"./index.html#/search?q={query}","query-input":"required name=query"}}</script>
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+:root{--bg:#070b1d;--bg2:#0b1026;--card:#121936;--card2:#182144;--text:#eef1ff;--muted:#a7b0d8;--line:#26305f;--purple:#8b5cf6;--blue:#3b82f6;--cyan:#22d3ee;--green:#22c55e;--red:#ef4444;--amber:#f59e0b;--radius:18px}
+html[data-theme=light]{--bg:#f4f6ff;--bg2:#e9edff;--card:#fff;--card2:#f0f3ff;--text:#141a33;--muted:#5b6488;--line:#d7ddf5}
+body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:radial-gradient(900px 500px at 80% -10%,rgba(139,92,246,.35),transparent),radial-gradient(700px 400px at 0 0,rgba(34,211,238,.22),transparent),var(--bg);color:var(--text);min-height:100vh}
+a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit}
+:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
+header{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);background:color-mix(in srgb,var(--bg2) 86%,transparent);border-bottom:1px solid var(--line)}
+.nav{max-width:1240px;margin:auto;display:flex;gap:14px;align-items:center;padding:12px 16px}
+.logo{font-weight:900;letter-spacing:.12em;font-size:22px;background:linear-gradient(90deg,var(--cyan),var(--blue),var(--purple));-webkit-background-clip:text;background-clip:text;color:transparent;white-space:nowrap}
+.logo small{display:block;font-size:9px;letter-spacing:.28em;color:var(--muted);-webkit-text-fill-color:var(--muted)}
+.navlinks{display:flex;gap:4px;flex:1;overflow:auto;scrollbar-width:none}
+.navlinks a{padding:8px 11px;border-radius:999px;color:var(--muted);white-space:nowrap;font-size:14px}
+.navlinks a:hover,.navlinks a.active{background:var(--card2);color:var(--text)}
+.iconbtn,.btn{border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:999px;padding:9px 15px;cursor:pointer;display:inline-flex;gap:7px;align-items:center;justify-content:center}
+.btn.primary{background:linear-gradient(90deg,var(--blue),var(--purple));border:0;color:#fff;font-weight:700}
+.btn.green{background:linear-gradient(90deg,#16a34a,#22c55e);border:0;color:#fff;font-weight:700}
+.btn.danger{background:var(--red);border:0;color:#fff}.btn.small{padding:6px 11px;font-size:13px}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+main{max-width:1240px;margin:auto;padding:22px 16px 90px}
+.hero{padding:42px 26px;border:1px solid var(--line);border-radius:28px;background:linear-gradient(135deg,rgba(59,130,246,.22),rgba(139,92,246,.22),rgba(34,211,238,.12)),var(--card)}
+.hero h1{font-size:clamp(32px,6vw,58px);margin:0 0 10px;line-height:1.05}
+.hero p{color:var(--muted);max-width:720px;font-size:17px}
+.searchbar{display:flex;gap:8px;margin-top:20px;max-width:720px;position:relative}
+.searchbar input{flex:1}
+input,select,textarea{width:100%;padding:11px 13px;border-radius:12px;border:1px solid var(--line);background:var(--bg2);color:var(--text)}
+label{font-size:13px;color:var(--muted);display:block;margin:12px 0 5px}
+.suggest{position:absolute;top:52px;left:0;right:90px;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;z-index:5}
+.suggest button{display:flex;width:100%;gap:10px;align-items:center;padding:10px;background:none;border:0;color:var(--text);text-align:left;cursor:pointer}
+.suggest button:hover{background:var(--card2)}
+.section{margin-top:34px}.sectionhead{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.sectionhead h2{margin:0;font-size:24px}.muted{color:var(--muted)}.small{font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:16px;margin-top:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;transition:.2s}
+.card:hover{transform:translateY(-3px);border-color:var(--purple)}
+.appicon{width:72px;height:72px;border-radius:20px;display:grid;place-items:center;font-size:34px;font-weight:900;color:#fff;margin-bottom:12px}
+.card h3{margin:0 0 4px;font-size:16px}.stars{color:var(--amber)}
+.chips{display:flex;gap:8px;overflow:auto;padding:6px 0;scrollbar-width:none}
+.chip{white-space:nowrap;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--muted);cursor:pointer}
+.chip.active{background:linear-gradient(90deg,var(--blue),var(--purple));color:#fff;border:0}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}.toolbar>*{flex:1;min-width:150px}
+.listrow{display:flex;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:13px;margin-top:10px}
+.listrow .appicon{width:54px;height:54px;font-size:24px;margin:0;border-radius:15px}
+.badge{display:inline-block;padding:3px 9px;border-radius:999px;background:var(--card2);border:1px solid var(--line);font-size:12px;color:var(--muted)}
+.badge.pub{color:#4ade80}.badge.draft{color:var(--amber)}.badge.arch{color:#f87171}
+.detailhero{display:flex;gap:22px;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:24px}
+.detailhero .appicon{width:120px;height:120px;font-size:56px;border-radius:30px}
+.stats{display:flex;gap:22px;flex-wrap:wrap;margin:16px 0}.stats b{display:block;font-size:18px}
+.gallery{display:flex;gap:14px;overflow:auto;padding:8px 0}
+.shot{min-width:190px;height:340px;border-radius:24px;border:1px solid var(--line);padding:18px;display:flex;flex-direction:column;justify-content:space-between;color:#fff}
+.shot .bar{height:10px;border-radius:99px;background:rgba(255,255,255,.35);margin:7px 0}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0 0}
+.tab{padding:9px 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--muted);cursor:pointer}
+.tab.active{background:linear-gradient(90deg,var(--blue),var(--purple));color:#fff;border:0}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;margin-top:14px;line-height:1.65}
+table{width:100%;border-collapse:collapse}td,th{padding:9px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-top:10px}
+summary{cursor:pointer;font-weight:700}
+footer{border-top:1px solid var(--line);background:var(--bg2);padding:34px 16px 100px}
+.foot{max-width:1240px;margin:auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:24px}
+.foot a{display:block;color:var(--muted);margin:7px 0}
+.bottomnav{position:fixed;bottom:0;left:0;right:0;z-index:50;background:color-mix(in srgb,var(--bg2) 94%,transparent);backdrop-filter:blur(12px);border-top:1px solid var(--line);display:none}
+.bottomnav div{max-width:640px;margin:auto;display:grid;grid-template-columns:repeat(5,1fr)}
+.bottomnav a{text-align:center;padding:9px 2px;font-size:11px;color:var(--muted)}.bottomnav a.active{color:var(--cyan)}
+.bottomnav span{display:block;font-size:19px}
+.toast{position:fixed;bottom:84px;left:50%;transform:translateX(-50%);background:#111936;color:#fff;border:1px solid var(--purple);padding:12px 18px;border-radius:999px;z-index:99;box-shadow:0 10px 40px #0008;max-width:92vw;text-align:center}
+.modal{position:fixed;inset:0;background:#000a;z-index:80;display:grid;place-items:center;padding:16px}
+.modalbox{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px;width:min(680px,100%);max-height:90vh;overflow:auto}
+.progress{height:12px;background:var(--bg2);border-radius:99px;overflow:hidden}.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--cyan),var(--purple));width:0}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}.kpi b{font-size:30px;display:block}
+.bars{display:flex;align-items:end;gap:6px;height:130px;margin-top:14px}.bars i{flex:1;background:linear-gradient(180deg,var(--cyan),var(--purple));border-radius:6px 6px 0 0;min-height:3px}
+.formgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:0 16px}
+.announce{background:linear-gradient(90deg,var(--blue),var(--purple));color:#fff;text-align:center;padding:9px 14px;font-size:14px}
+.empty{text-align:center;padding:50px 16px;color:var(--muted)}
+.video{aspect-ratio:16/9;border-radius:20px;display:grid;place-items:center;color:#fff;font-size:54px;cursor:pointer;border:1px solid var(--line);position:relative;overflow:hidden}
+@media(max-width:760px){.navlinks{display:none}.bottomnav{display:block}.hero{padding:28px 18px}.grid{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}}
+</style>
+</head>
+<body>
+<div id="announce"></div>
+<header><nav class="nav" aria-label="Main">
+<a class="logo" href="#/">NEXORA<small>SOFTWARE HUB</small></a>
+<div class="navlinks" id="navlinks"></div>
+<button class="iconbtn" onclick="toggleTheme()" aria-label="Toggle theme">◐</button>
+<a class="btn small" href="#/admin">Admin</a>
+</nav></header>
+<main id="app" tabindex="-1"><div class="empty">Loading NEXORA…</div></main>
+<footer><div class="foot">
+<div><div class="logo">NEXORA</div><p class="muted small" id="footabout"></p></div>
+<div><b>Explore</b><a href="#/explore">All Apps</a><a href="#/categories">Categories</a><a href="#/latest">Latest</a><a href="#/popular">Popular</a><a href="#/featured">Featured</a></div>
+<div><b>Company</b><a href="#/about">About</a><a href="#/contact">Contact / Support</a><a href="#/favorites">Favorites</a></div>
+<div><b>Legal</b><a href="#/privacy">Privacy Policy</a><a href="#/terms">Terms</a><a href="#/disclaimer">Disclaimer</a><a href="#/dmca">Copyright / DMCA</a></div>
+</div><p class="muted small" style="max-width:1240px;margin:22px auto 0">© <span id="year"></span> NEXORA Software Hub • Made by MD RATUL • Only published apps are public.</p></footer>
+<nav class="bottomnav"><div id="bottomnav"></div></nav>
+<div id="overlay"></div>
+<script>
+"use strict";
+/* NEXORA Software Hub — local-first build.
+   REAL SECURITY NOTE: local admin login is a demo gate only.
+   Production must use Firebase Auth + Firestore/Storage rules (see README + rules files). */
+const FIREBASE_CONFIG={apiKey:"",authDomain:"",projectId:"",storageBucket:"",messagingSenderId:"",appId:""}; // owner fills; never put service-account keys here
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const slugify=s=>String(s).toLowerCase().trim().replace(/[^a-z0-9\u0980-\u09FF]+/g,"-").replace(/^-|-$/g,"")||"app-"+Date.now();
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+const today=()=>new Date().toISOString().slice(0,10);
+const fmtDate=d=>d?new Date(d).toLocaleDateString(undefined,{day:"numeric",month:"short",year:"numeric"}):"—";
+async function sha256(buf){try{const h=await crypto.subtle.digest("SHA-256",buf);return [...new Uint8Array(h)].map(b=>b.toString(16).padStart(2,"0")).join("")}catch(e){return ""}}
+function hashPw(s){let h=5381;for(const c of s)h=((h<<5)+h+c.charCodeAt(0))>>>0;return "h"+h.toString(16)}
+
+
+const SEED_APPS=[
+["AI Hub","AI","🤖","#7c3aed,#2563eb","Multi-provider AI chat with voice and built-in tools.","ROYNEX AI assistant with multi-provider chat, voice input and reply, 12 built-in tools and Notepad Pro. Public copy must be verified key-free before download is enabled.","9.9.9","HTML","Web / Android","ai,chat,voice,tools",true],
+["MD RATUL Browser","Tools","🌐","#0369a1,#06b6d4","Fast dark browser with built-in tools.","A lightweight dark blue/cyan browser experience with everyday tools, made by MD RATUL.","9.9.9","HTML","Web / Android","browser,web,tools",true],
+["MD RATUL Tunnel","VPN","🛡️","#b45309,#7c3aed","SSH and SlowDNS tunnel client with hotspot share.","Tunnel client with config import, live logs and Hotspot Share proxy for a second phone.","9.9.9","APK","Android 7+","vpn,ssh,slowdns,tunnel",true],
+["Advance Tunnel","VPN","🚀","#0f766e,#2563eb","Multi-protocol tunnel: SSH, Xray, WebSocket and more.","SlowDNS, SSH Payload, SSL-SNI, Direct SSH, Xray, WebSocket, UDPGW and load-balance groups in one app.","1.8","APK","Android 7+","vpn,xray,websocket,ssh",false],
+["BT Talk","Chat","💬","#0284c7,#22d3ee","Offline Bluetooth messenger plus online chat.","Bluetooth chat, voice notes and calls, photo/file sharing, mesh relay, Live Voice Channel, and an online personal + group chat system.","9.9.9","APK","Android 8+","chat,bluetooth,voice,mesh",true],
+["ফোন রাখি","Tools","📱","#134e4a,#0d9488","Consent-based anti-theft for your own phones.","Location and route, alerts, lost mode, SMS commands and call alerts for the owner's own two phones.","2.6","APK","Android 8+","security,anti-theft,location",false],
+["UCEP Plumbing","Education","🔧","#92400e,#0f766e","Plumbing course class app for UCEP TVET Institute.","Teacher-published lessons, notices, voice, PDF and video for the plumbing course. Listing kept as draft: this is a gift app, public download is off until the owner decides.","2.36","APK","Android 8+","education,plumbing,ucep,class",false],
+["IMEI TO INFO","Tools","🔎","#1d4ed8,#7c3aed","Online IMEI information lookup with search engines.","All-online IMEI lookup with account login and multiple search engines. No offline database.","1.18","APK","Android 7+","imei,phone,lookup",false],
+["ফোন ডাক্তার","Tools","🩺","#7c3aed,#ec4899","Phone health score, cleaner, battery and internet checker.","Real health score, cleaner, battery estimate, device info, Internet Checker, app manager and sensor tests in Bangla and English.","1.3","APK","Android 8+","phone,health,cleaner,battery",true],
+["RocketShare","Tools","📤","#b91c1c,#f59e0b","Send all file types without internet.","Internet-free file transfer with nearby discovery, QR connect, group share, phone clone, PC send, gallery, players and file manager.","1.4","APK","Android 8+","share,files,offline,transfer",true],
+["Video Downloader","Media","⬇️","#be123c,#7c3aed","Universal video downloader tool.","Paste a link and download video in available quality, with a clean mobile interface.","4.0","HTML","Web / Android","video,download,media",false],
+["Temp Mail","Tools","✉️","#334155,#0891b2","Disposable temporary email inbox.","Generate a temporary email address and read incoming messages without using your real inbox.","4.0","HTML","Web / Android","email,temp,privacy",false]];
+function seedDB(){
+ const cats=["AI","VPN","Chat","Tools","Education","Media"].map((n,i)=>({id:"cat"+i,name:n,slug:slugify(n),icon:["🤖","🛡️","💬","🧰","🎓","🎬"][i],enabled:true,order:i}));
+ const apps=SEED_APPS.map((a,i)=>{const id="app"+(i+1);const isUcep=a[0]==="UCEP Plumbing";
+  return{id,slug:slugify(a[0]),name:a[0],developer:"MD RATUL",icon:"",iconEmoji:a[2],color:a[3],cover:"",screenshots:["Home","Features","Settings","Profile"],previewVideo:"",
+  short:a[4],description:a[5],category:a[1],tags:a[9].split(","),platform:a[8].includes("Web")?"Web App":"Android",devices:a[8],
+  version:a[6],releaseDate:"2026-12-16",size:"",format:a[7],checksum:"",minReq:a[8],recReq:"2 GB RAM or more",
+  features:["Made by MD RATUL","Bangla + English where applicable","Regular updates from the owner"],install:"Download the file, allow install from your browser if Android asks, then open the app.",
+  changelog:"Latest owner release.",downloadUrl:"",downloadType:"direct",status:isUcep?"draft":"published",scheduledAt:"",featured:a[10],
+  seoTitle:a[0]+" — NEXORA Software Hub",seoDesc:a[4],views:0,downloads:0,ratingSum:0,ratingCount:0,order:i,
+  createdAt:"2026-12-16T00:00:00.000Z",updatedAt:"2026-12-16T00:00:00.000Z",
+  versions:[{id:id+"v1",version:a[6],date:"2026-12-16",size:"",checksum:"",notes:"Current release.",minOS:a[8],url:"",current:true}]}});
+ return{apps,categories:cats,tags:[...new Set(apps.flatMap(a=>a.tags))],
+ settings:{siteName:"NEXORA Software Hub",tagline:"Owner-controlled software marketplace by MD RATUL",about:"NEXORA Software Hub is the official home of applications made by MD RATUL. Only the owner can publish apps here; visitors can browse, search and download published releases.",contactEmail:"",facebook:"https://facebook.com/md.roy.419607",telegram:"https://t.me/black8697",tiktok:"https://tiktok.com/@black_x_nox696",announcement:"",maintenance:false,allowReviews:true,maxUploadMB:200,allowedExt:"apk,exe,zip,html,png,jpg,jpeg,webp,mp4,pdf"},
+ admin:{passHash:hashPw("nexora123"),name:"MD RATUL"},
+ events:[],reviews:[],reports:[],favorites:[],recent:[],audit:[],logins:[],searches:[],media:[]};
+}
+let DB;
+try{DB=JSON.parse(localStorage.getItem("nexora_db_v1"))||seedDB()}catch(e){DB=seedDB()}
+function save(){try{localStorage.setItem("nexora_db_v1",JSON.stringify(DB))}catch(e){toast("Storage full — export a backup and remove large media.")}}
+function audit(action,detail){DB.audit.unshift({id:uid(),at:new Date().toISOString(),action,detail:detail||""});DB.audit=DB.audit.slice(0,300);save()}
+function isAdmin(){return sessionStorage.getItem("nexora_admin")==="1"}
+function publishedApps(){const now=new Date();return DB.apps.filter(a=>a.status==="published"||(a.status==="scheduled"&&a.scheduledAt&&new Date(a.scheduledAt)<=now))}
+function appBySlug(s){return DB.apps.find(a=>a.slug===s)}
+function toast(msg){const t=document.createElement("div");t.className="toast";t.textContent=msg;document.body.appendChild(t);setTimeout(()=>t.remove(),3400)}
+function stars(a){const r=a.ratingCount?(a.ratingSum/a.ratingCount):0;return r?`<span class="stars">★</span> ${r.toFixed(1)} (${a.ratingCount})`:`<span class="stars">★</span> New`}
+function iconHTML(a,cls){return a.icon?`<img class="appicon" style="object-fit:cover" src="${esc(a.icon)}" alt="${esc(a.name)} icon">`:`<div class="appicon" style="background:linear-gradient(135deg,${esc(a.color||'#2563eb,#7c3aed')})">${esc(a.iconEmoji||a.name[0])}</div>`}
+function card(a){return`<article class="card">${iconHTML(a)}<h3><a href="#/app/${esc(a.slug)}">${esc(a.name)}</a></h3>
+<div class="muted small">${esc(a.category)} • v${esc(a.version)}</div><div class="small">${stars(a)}</div>
+<p class="muted small">${esc(a.short)}</p>
+<div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn small primary" href="#/app/${esc(a.slug)}">View</a>
+<button class="btn small" onclick="toggleFav('${a.id}')">${DB.favorites.includes(a.id)?"♥ Saved":"♡ Save"}</button></div></article>`}
+function section(title,apps,link){if(!apps.length)return"";return`<section class="section"><div class="sectionhead"><h2>${esc(title)}</h2>${link?`<a class="muted" href="${link}">More →</a>`:""}</div><div class="grid">${apps.map(card).join("")}</div></section>`}
+function toggleFav(id){const i=DB.favorites.indexOf(id);i>=0?DB.favorites.splice(i,1):DB.favorites.push(id);save();toast(i>=0?"Removed from favorites":"Saved to favorites");render()}
+function toggleTheme(){const h=document.documentElement;h.dataset.theme=h.dataset.theme==="dark"?"light":"dark";localStorage.setItem("nexora_theme",h.dataset.theme)}
+document.documentElement.dataset.theme=localStorage.getItem("nexora_theme")||"dark";
+
+function parseRoute(){const h=location.hash.replace(/^#\/?/,"");const [path,qs]=h.split("?");return{parts:path.split("/").filter(Boolean),q:new URLSearchParams(qs||"")}}
+function navHTML(active){
+ const links=[["#/","Home"],["#/explore","Explore"],["#/categories","Categories"],["#/latest","Latest"],["#/popular","Popular"],["#/featured","Featured"],["#/favorites","Favorites"],["#/about","About"],["#/contact","Contact"]];
+ $("#navlinks").innerHTML=links.map(l=>`<a href="${l[0]}" class="${active===l[1]?"active":""}">${l[1]}</a>`).join("");
+ const bn=[["#/","⌂","Home"],["#/explore","▦","Apps"],["#/categories","☰","Categories"],["#/search","⌕","Search"],["#/favorites","♥","Saved"]];
+ $("#bottomnav").innerHTML=bn.map(l=>`<a href="${l[0]}" class="${active===l[2]?"active":""}"><span>${l[1]}</span>${l[2]}</a>`).join("");
+ $("#announce").innerHTML=DB.settings.announcement?`<div class="announce">${esc(DB.settings.announcement)}</div>`:"";
+ $("#footabout").textContent=DB.settings.tagline;$("#year").textContent=new Date().getFullYear();
+}
+function searchBox(id){return`<div class="searchbar"><input id="${id}" type="search" placeholder="Search apps, tags, categories…" aria-label="Search apps" oninput="suggest(this)" onkeydown="if(event.key==='Enter')goSearch(this.value)"><button class="btn primary" onclick="goSearch(document.getElementById('${id}').value)">Search</button><div id="sug-${id}"></div></div>`}
+function suggest(inp){const box=document.getElementById("sug-"+inp.id);const q=inp.value.trim().toLowerCase();if(!q){box.innerHTML="";return}
+ const hits=publishedApps().filter(a=>(a.name+" "+a.tags.join(" ")+" "+a.category).toLowerCase().includes(q)).slice(0,5);
+ box.innerHTML=`<div class="suggest">${hits.length?hits.map(a=>`<button onclick="location.hash='#/app/${esc(a.slug)}'">${esc(a.iconEmoji)} <span><b>${esc(a.name)}</b><br><small class="muted">${esc(a.category)} • v${esc(a.version)}</small></span></button>`).join(""):`<button disabled>No suggestions — press Search</button>`}</div>`}
+function goSearch(q){location.hash="#/search?q="+encodeURIComponent(q||"")}
+function homePage(){navHTML("Home");const pub=publishedApps();
+ const feat=pub.filter(a=>a.featured),latest=[...pub].sort((a,b)=>b.releaseDate.localeCompare(a.releaseDate)).slice(0,8),
+ pop=[...pub].sort((a,b)=>b.downloads-a.downloads).slice(0,8),upd=[...pub].sort((a,b)=>b.updatedAt.localeCompare(a.updatedAt)).slice(0,8);
+ const recent=DB.recent.map(id=>pub.find(a=>a.id===id)).filter(Boolean).slice(0,4);
+ return`<section class="hero"><span class="badge">Official • Owner-published only</span>
+ <h1>${esc(DB.settings.siteName)}</h1><p>${esc(DB.settings.tagline)}. Browse, search and download published applications — no public uploads, ever.</p>
+ ${searchBox("hq")}
+ <div class="stats"><div><b>${pub.length}</b><span class="muted small">Published apps</span></div><div><b>${DB.categories.filter(c=>c.enabled).length}</b><span class="muted small">Categories</span></div><div><b>${DB.events.filter(e=>e.type==="download_click").length}</b><span class="muted small">Download clicks</span></div></div></section>
+ ${section("⭐ Featured Applications",feat,"#/featured")}
+ <section class="section"><div class="sectionhead"><h2>Categories</h2><a class="muted" href="#/categories">More →</a></div>
+ <div class="chips">${DB.categories.filter(c=>c.enabled).sort((a,b)=>a.order-b.order).map(c=>`<button class="chip" onclick="location.hash='#/explore?cat=${encodeURIComponent(c.name)}'">${esc(c.icon)} ${esc(c.name)}</button>`).join("")}</div></section>
+ ${section("🆕 Latest Releases",latest,"#/latest")}
+ ${section("🔥 Popular Applications",pop,"#/popular")}
+ ${section("♻️ Recently Updated",upd,"#/updated")}
+ ${recent.length?section("👀 Recently Viewed",recent):""}`}
+function listPage(title,apps,active){navHTML(active||title);
+ return`<h1>${esc(title)}</h1><p class="muted">${apps.length} published application(s)</p>${apps.length?`<div class="grid">${apps.map(card).join("")}</div>`:`<div class="empty">No applications here yet.</div>`}`}
+function explorePage(q){navHTML("Explore");const pub=publishedApps();
+ const cat=q.get("cat")||"",plat=q.get("platform")||"",sort=q.get("sort")||"newest",view=q.get("view")||"grid",page=Math.max(1,+q.get("page")||1),per=12;
+ let apps=pub.filter(a=>(!cat||a.category===cat)&&(!plat||a.platform===plat));
+ if(sort==="popular")apps.sort((a,b)=>b.downloads-a.downloads);else if(sort==="updated")apps.sort((a,b)=>b.updatedAt.localeCompare(a.updatedAt));
+ else if(sort==="name")apps.sort((a,b)=>a.name.localeCompare(b.name));else apps.sort((a,b)=>b.releaseDate.localeCompare(a.releaseDate));
+ const pages=Math.max(1,Math.ceil(apps.length/per)),slice=apps.slice((page-1)*per,page*per);
+ const upd=(k,v)=>{const n=new URLSearchParams(q);v?n.set(k,v):n.delete(k);n.delete("page");location.hash="#/explore?"+n};
+ window._upd=upd;
+ return`<h1>Explore Applications</h1>${searchBox("eq")}
+ <div class="toolbar">
+ <select aria-label="Category" onchange="_upd('cat',this.value)"><option value="">All categories</option>${DB.categories.filter(c=>c.enabled).map(c=>`<option ${cat===c.name?"selected":""}>${esc(c.name)}</option>`).join("")}</select>
+ <select aria-label="Platform" onchange="_upd('platform',this.value)"><option value="">All platforms</option>${["Android","Windows","Linux","macOS","Web App"].map(p=>`<option ${plat===p?"selected":""}>${p}</option>`).join("")}</select>
+ <select aria-label="Sort" onchange="_upd('sort',this.value)">${[["newest","Newest"],["updated","Recently updated"],["popular","Most downloaded"],["name","Name A–Z"]].map(s=>`<option value="${s[0]}" ${sort===s[0]?"selected":""}>${s[1]}</option>`).join("")}</select>
+ <select aria-label="View" onchange="_upd('view',this.value)"><option value="grid" ${view==="grid"?"selected":""}>Grid view</option><option value="list" ${view==="list"?"selected":""}>List view</option></select></div>
+ <div class="chips"><button class="chip ${!cat?"active":""}" onclick="_upd('cat','')">All</button>${DB.categories.filter(c=>c.enabled).map(c=>`<button class="chip ${cat===c.name?"active":""}" onclick="_upd('cat','${esc(c.name)}')">${esc(c.icon)} ${esc(c.name)}</button>`).join("")}</div>
+ ${slice.length?(view==="grid"?`<div class="grid">${slice.map(card).join("")}</div>`:slice.map(a=>`<div class="listrow">${iconHTML(a)}<div style="flex:1"><b><a href="#/app/${esc(a.slug)}">${esc(a.name)}</a></b><div class="muted small">${stars(a)} • ${esc(a.category)} • v${esc(a.version)} • ${esc(a.platform)}</div><div class="muted small">${esc(a.short)}</div></div><a class="btn small primary" href="#/app/${esc(a.slug)}">View</a></div>`).join("")):`<div class="empty">No apps match these filters.</div>`}
+ <div style="display:flex;gap:8px;justify-content:center;margin-top:22px"><button class="btn small" ${page<=1?"disabled":""} onclick="location.hash='#/explore?${esc(new URLSearchParams({...Object.fromEntries(q),page:page-1}).toString())}'">← Prev</button><span class="badge">Page ${page} / ${pages}</span><button class="btn small" ${page>=pages?"disabled":""} onclick="location.hash='#/explore?${esc(new URLSearchParams({...Object.fromEntries(q),page:page+1}).toString())}'">Next →</button></div>`}
+function categoriesPage(){navHTML("Categories");const pub=publishedApps();
+ return`<h1>Categories</h1><div class="grid">${DB.categories.filter(c=>c.enabled).sort((a,b)=>a.order-b.order).map(c=>{const n=pub.filter(a=>a.category===c.name).length;
+ return`<article class="card"><div class="appicon" style="background:linear-gradient(135deg,#2563eb,#8b5cf6)">${esc(c.icon)}</div><h3>${esc(c.name)}</h3><p class="muted small">${n} published app(s)</p><a class="btn small primary" href="#/explore?cat=${encodeURIComponent(c.name)}">Browse</a></article>`}).join("")}</div>`}
+function searchPage(q){navHTML("Search");const term=(q.get("q")||"").trim();
+ if(term&&!DB.searches.includes(term.toLowerCase())){DB.searches.unshift(term.toLowerCase());DB.searches=DB.searches.slice(0,20);save()}
+ const t=term.toLowerCase();
+ const score=a=>{let s=0;if(a.name.toLowerCase()===t)s+=100;if(a.name.toLowerCase().startsWith(t))s+=50;if(a.name.toLowerCase().includes(t))s+=30;
+  if(a.tags.some(x=>x.toLowerCase()===t))s+=25;if(a.category.toLowerCase().includes(t))s+=15;if(a.description.toLowerCase().includes(t))s+=5;return s};
+ const hits=term?publishedApps().map(a=>[score(a),a]).filter(x=>x[0]>0).sort((a,b)=>b[0]-a[0]).map(x=>x[1]):[];
+ return`<h1>Search</h1>${searchBox("sq")}
+ ${DB.searches.length?`<p class="muted small">Recent searches: ${DB.searches.slice(0,8).map(s=>`<button class="chip" onclick="goSearch('${esc(s)}')">${esc(s)}</button>`).join(" ")}</p>`:""}
+ ${term?`<p class="muted">${hits.length} result(s) for “${esc(term)}”</p>${hits.length?`<div class="grid">${hits.map(card).join("")}</div>`:`<div class="empty">Nothing found. Try another name, tag or category.</div>`}`:`<div class="empty">Type an app name, tag, category or platform.</div>`}`}
+
+let detailTab="desc";
+function detailPage(slug){navHTML("");const a=appBySlug(slug);
+ if(!a||!publishedApps().includes(a))return notFound();
+ if(!window._viewed||window._viewed!==a.id){a.views++;window._viewed=a.id;DB.recent=[a.id,...DB.recent.filter(x=>x!==a.id)].slice(0,12);
+  DB.events.push({id:uid(),type:"view",appId:a.id,at:new Date().toISOString()});save()}
+ document.title=a.seoTitle||a.name;
+ const related=publishedApps().filter(x=>x.id!==a.id&&(x.category===a.category||x.tags.some(t=>a.tags.includes(t)))).slice(0,4);
+ const reviews=DB.reviews.filter(r=>r.appId===a.id&&r.status==="approved");
+ const shots=(a.screenshots&&a.screenshots.length?a.screenshots:["Home","Features","Settings"]).map((s,i)=>
+  typeof s==="string"&&s.startsWith("data:")?`<img class="shot" style="object-fit:cover;padding:0" src="${s}" alt="Screenshot ${i+1}">`:
+  `<div class="shot" style="background:linear-gradient(160deg,${esc(a.color)})"><b>${esc(a.name)}</b><div><div class="bar" style="width:80%"></div><div class="bar" style="width:60%"></div><div class="bar" style="width:70%"></div></div><span>${esc(s)}</span></div>`).join("");
+ return`<p class="muted small"><a href="#/">Home</a> › <a href="#/explore?cat=${encodeURIComponent(a.category)}">${esc(a.category)}</a> › ${esc(a.name)}</p>
+ <section class="detailhero">${iconHTML(a)}<div style="flex:1;min-width:240px">
+ <h1 style="margin:0">${esc(a.name)} <span class="muted small">v${esc(a.version)}</span></h1>
+ <p class="muted">${esc(a.developer)} • <a href="#/explore?cat=${encodeURIComponent(a.category)}">${esc(a.category)}</a> • ${esc(a.platform)}</p>
+ <div class="stats"><div><b>${stars(a)}</b><span class="muted small">Rating</span></div>
+ <div><b>${a.downloads}</b><span class="muted small">Download clicks</span></div>
+ <div><b>${esc(a.size||"—")}</b><span class="muted small">Size</span></div>
+ <div><b>${fmtDate(a.releaseDate)}</b><span class="muted small">Released</span></div>
+ <div><b>${esc(a.format)}</b><span class="muted small">Format</span></div></div>
+ <div style="display:flex;gap:9px;flex-wrap:wrap">
+ <button class="btn green" onclick="downloadApp('${a.id}')">⬇ Download ${esc(a.format)}${a.size?" • "+esc(a.size):""}</button>
+ <button class="btn" onclick="toggleFav('${a.id}')">${DB.favorites.includes(a.id)?"♥ Saved":"♡ Favorite"}</button>
+ <button class="btn" onclick="shareApp('${esc(a.slug)}')">Share</button>
+ <button class="btn" onclick="reportApp('${a.id}')">Report</button></div>
+ ${a.downloadUrl?"":`<p class="muted small">Download file is not attached yet — the owner will add it from the admin panel. Clicking Download shows the download-error page and records the click.</p>`}
+ </div></section>
+ <section class="section"><h2>Preview</h2>
+ ${a.previewVideo?`<video controls style="width:100%;border-radius:20px" src="${esc(a.previewVideo)}"></video>`:
+ `<div class="video" style="background:linear-gradient(135deg,${esc(a.color)})" onclick="playPreview(this,'${esc(a.name)}')" role="button" aria-label="Play 10 second preview">▶<span style="position:absolute;bottom:14px;font-size:14px">10-second preview</span></div>`}
+ <div class="gallery">${shots}</div></section>
+ <div class="tabs">${[["desc","Description"],["feat","Features"],["versions","Versions"],["reviews","Reviews ("+reviews.length+")"]].map(t=>`<button class="tab ${detailTab===t[0]?"active":""}" onclick="detailTab='${t[0]}';render()">${t[1]}</button>`).join("")}</div>
+ <div class="panel">${detailTabHTML(a,reviews)}</div>
+ <section class="section"><h2>FAQ</h2>
+ <details><summary>How do I install ${esc(a.name)}?</summary><p class="muted">${esc(a.install)}</p></details>
+ <details><summary>What does it require?</summary><p class="muted">Minimum: ${esc(a.minReq)}. Recommended: ${esc(a.recReq)}. Devices: ${esc(a.devices)}.</p></details>
+ <details><summary>Is the download verified?</summary><p class="muted">${a.checksum?`SHA-256: <code>${esc(a.checksum)}</code>`:"Checksum will be shown here when the owner attaches the release file. We do not claim files are virus-free."}</p></details></section>
+ ${section("Similar Applications",related)}`}
+function detailTabHTML(a,reviews){
+ if(detailTab==="feat")return`<h3>Features</h3><ul>${a.features.map(f=>`<li>${esc(f)}</li>`).join("")}</ul><h3>Installation</h3><p>${esc(a.install)}</p><h3>Changelog</h3><p>${esc(a.changelog)}</p>`;
+ if(detailTab==="versions")return`<h3>Version history</h3><table><tr><th>Version</th><th>Date</th><th>Size</th><th>Notes</th><th></th></tr>
+ ${a.versions.map(v=>`<tr><td>v${esc(v.version)} ${v.current?'<span class="badge pub">current</span>':""}</td><td>${fmtDate(v.date)}</td><td>${esc(v.size||"—")}</td><td>${esc(v.notes||"")}<br><small class="muted">${esc(v.minOS||"")}${v.checksum?" • SHA-256 "+esc(v.checksum.slice(0,16))+"…":""}</small></td>
+ <td>${v.url?`<button class="btn small" onclick="downloadVersion('${a.id}','${v.id}')">Download</button>`:'<span class="muted small">No file</span>'}</td></tr>`).join("")}</table>`;
+ if(detailTab==="reviews"){if(!DB.settings.allowReviews)return`<p class="muted">Reviews are turned off by the owner.</p>`;
+  return`${reviews.length?reviews.map(r=>`<div class="listrow"><div style="flex:1"><b>${esc(r.name)}</b> <span class="stars">${"★".repeat(r.stars)}</span><div class="muted">${esc(r.text)}</div><small class="muted">${fmtDate(r.at)}</small></div>
+  <button class="btn small" onclick="reportReview('${r.id}')">Report</button></div>`).join(""):`<p class="muted">No approved reviews yet. Be the first.</p>`}
+  <h3>Write a review</h3><div class="formgrid"><div><label>Your name</label><input id="rv-name" maxlength="40"></div>
+  <div><label>Stars</label><select id="rv-stars">${[5,4,3,2,1].map(n=>`<option>${n}</option>`).join("")}</select></div></div>
+  <label>Review</label><textarea id="rv-text" rows="3" maxlength="600"></textarea>
+  <p><button class="btn primary" onclick="submitReview('${a.id}')">Submit for moderation</button></p>
+  <p class="muted small">Reviews appear after owner moderation. Spam and abuse are rejected.</p>`}
+ return`<p>${esc(a.description)}</p><table>
+ <tr><td class="muted">Developer</td><td>${esc(a.developer)}</td></tr><tr><td class="muted">Category</td><td>${esc(a.category)}</td></tr>
+ <tr><td class="muted">Tags</td><td>${a.tags.map(t=>`<button class="chip" onclick="goSearch('${esc(t)}')">${esc(t)}</button>`).join(" ")}</td></tr>
+ <tr><td class="muted">Platform / devices</td><td>${esc(a.platform)} • ${esc(a.devices)}</td></tr>
+ <tr><td class="muted">Version / release</td><td>v${esc(a.version)} • ${fmtDate(a.releaseDate)}</td></tr>
+ <tr><td class="muted">Size / format</td><td>${esc(a.size||"—")} • ${esc(a.format)}</td></tr>
+ <tr><td class="muted">Requirements</td><td>Min: ${esc(a.minReq)}<br>Recommended: ${esc(a.recReq)}</td></tr>
+ <tr><td class="muted">Checksum</td><td>${a.checksum?`<code>${esc(a.checksum)}</code>`:"Not attached yet"}</td></tr></table>`}
+function playPreview(el,name){let s=10;el.innerHTML=`<span style="font-size:22px">▶ ${esc(name)} preview… ${s}s</span>`;
+ const iv=setInterval(()=>{s--;if(s<=0){clearInterval(iv);el.innerHTML=`▶<span style="position:absolute;bottom:14px;font-size:14px">Replay 10-second preview</span>`}
+ else el.innerHTML=`<span style="font-size:22px">▶ ${esc(name)} preview… ${s}s</span>`},1000)}
+function shareApp(slug){const url=location.href.split("#")[0]+"#/app/"+slug;
+ if(navigator.share)navigator.share({title:"NEXORA",url}).catch(()=>{});
+ else navigator.clipboard?.writeText(url).then(()=>toast("Link copied")).catch(()=>prompt("Copy this link:",url))}
+function recordDownload(a,version){a.downloads++;DB.events.push({id:uid(),type:"download_click",appId:a.id,version:version||a.version,at:new Date().toISOString()});save()}
+function downloadApp(id){const a=DB.apps.find(x=>x.id===id);recordDownload(a);
+ if(a.downloadUrl){toast("Download starting…");const l=document.createElement("a");l.href=a.downloadUrl;l.download="";l.rel="noopener";document.body.appendChild(l);l.click();l.remove()}
+ else location.hash="#/download-error/"+a.slug}
+function downloadVersion(appId,vid){const a=DB.apps.find(x=>x.id===appId),v=a.versions.find(x=>x.id===vid);recordDownload(a,v.version);
+ const l=document.createElement("a");l.href=v.url;l.download="";document.body.appendChild(l);l.click();l.remove()}
+function submitReview(appId){const name=$("#rv-name").value.trim(),text=$("#rv-text").value.trim(),starsN=+$("#rv-stars").value;
+ if(!name||text.length<3)return toast("Write your name and a short review.");
+ const recent=DB.reviews.filter(r=>r.name===name&&Date.now()-new Date(r.at)<60000);
+ if(recent.length>=2)return toast("Rate limit: wait a minute before another review.");
+ DB.reviews.unshift({id:uid(),appId,name,text,stars:starsN,status:"pending",at:new Date().toISOString()});save();
+ toast("Thanks — review sent for moderation.");render()}
+function reportApp(id){openModal(`<h2>Report a problem</h2><label>Type</label><select id="rp-type"><option>Broken download link</option><option>Wrong information</option><option>Copyright / DMCA</option><option>Other</option></select>
+ <label>Details</label><textarea id="rp-text" rows="4"></textarea><p style="display:flex;gap:8px"><button class="btn primary" onclick="sendReport('${id}')">Send report</button><button class="btn" onclick="closeModal()">Cancel</button></p>`)}
+function sendReport(appId){DB.reports.unshift({id:uid(),appId,type:$("#rp-type").value,text:$("#rp-text").value.trim(),status:"open",at:new Date().toISOString()});
+ DB.events.push({id:uid(),type:"report",appId,at:new Date().toISOString()});save();closeModal();toast("Report sent to the owner.")}
+function reportReview(rid){DB.reports.unshift({id:uid(),appId:"",reviewId:rid,type:"Review report",text:"",status:"open",at:new Date().toISOString()});save();toast("Review reported.")}
+function openModal(html){$("#overlay").innerHTML=`<div class="modal" onclick="if(event.target===this)closeModal()"><div class="modalbox">${html}</div></div>`}
+function closeModal(){$("#overlay").innerHTML=""}
+function staticPage(title,body,active){navHTML(active||title);return`<h1>${esc(title)}</h1><div class="panel">${body}</div>`}
+function legalPages(p){
+ const s=DB.settings;
+ if(p==="about")return staticPage("About",`<p>${esc(s.about)}</p><p>Only the authorized owner can create, upload, edit, publish or delete listings. Public visitors can browse, search, view details and download published applications.</p>`);
+ if(p==="contact")return staticPage("Contact / Support",`
+  <p>Facebook: <a href="${esc(s.facebook)}" target="_blank" rel="noopener">${esc(s.facebook)}</a><br>Telegram: <a href="${esc(s.telegram)}" target="_blank" rel="noopener">${esc(s.telegram)}</a><br>TikTok: <a href="${esc(s.tiktok)}" target="_blank" rel="noopener">${esc(s.tiktok)}</a>${s.contactEmail?`<br>Email: ${esc(s.contactEmail)}`:""}</p>
+  <label>Your name</label><input id="ct-name"><label>Message</label><textarea id="ct-msg" rows="4"></textarea>
+  <p><button class="btn primary" onclick="sendContact()">Send message</button></p>`);
+ if(p==="privacy")return staticPage("Privacy Policy",`<p>NEXORA stores favorites, recently viewed apps, searches, reviews and download-click events to run the catalog and show the owner real analytics. In this local build that data stays in your browser; in the Firebase production build it is stored under the owner's Firebase project with strict security rules.</p><p>We do not sell personal data. Reviews and reports are moderated by the owner. You can clear local data from your browser settings at any time.</p>`);
+ if(p==="terms")return staticPage("Terms and Conditions",`<p>Applications listed here are published by the owner, who must have permission to distribute them. Downloads are provided as-is. You are responsible for checking compatibility with your device before installing.</p><p>Public users may not upload, edit, publish or delete listings.</p>`);
+ if(p==="disclaimer")return staticPage("Disclaimer",`<p>File information, sizes and checksums are shown where available. NEXORA does not claim any file is safe or virus-free. Always verify the checksum and install only software you trust.</p>`);
+ if(p==="dmca")return staticPage("Copyright / DMCA",`<p>If you believe content here infringes your copyright, contact the owner through the Contact page or use the Report button on the application page with type “Copyright / DMCA”, including the app name, your contact details and proof of ownership.</p><p>Reported content is reviewed and removed where the claim is valid.</p>`);
+ return null}
+function sendContact(){const n=$("#ct-name").value.trim(),m=$("#ct-msg").value.trim();if(!n||!m)return toast("Write your name and message.");
+ DB.reports.unshift({id:uid(),appId:"",type:"Contact",text:n+": "+m,status:"open",at:new Date().toISOString()});save();toast("Message saved for the owner.");render()}
+function notFound(){navHTML("");return`<div class="empty"><h1 style="font-size:64px;margin:0">404</h1><p>This page or application was not found, or it is not published.</p><a class="btn primary" href="#/">Go home</a></div>`}
+function downloadError(slug){navHTML("");const a=appBySlug(slug);
+ return`<div class="empty"><h1>Download unavailable</h1><p>${a?esc(a.name):"This app"} has no download file attached yet, or the link is broken.</p>
+ <p style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap">${a?`<button class="btn" onclick="reportApp('${a.id}')">Report broken link</button><a class="btn primary" href="#/app/${esc(a.slug)}">Back to app</a>`:`<a class="btn primary" href="#/">Go home</a>`}</p></div>`}
+
+let adminTab="dashboard",editingId=null;
+function adminPage(){navHTML("");
+ if(!isAdmin())return`<div style="max-width:440px;margin:40px auto" class="panel"><h1>Owner sign in</h1>
+ <p class="muted">Only the authorized owner can manage NEXORA. Public users can never upload or modify applications.</p>
+ <label>Admin password</label><input id="ad-pass" type="password" onkeydown="if(event.key==='Enter')adminLogin()">
+ <p><button class="btn primary" style="width:100%" onclick="adminLogin()">Sign in</button></p>
+ <p class="muted small">Local demo gate only — default password <b>nexora123</b>, change it in Admin → Settings. Real security requires Firebase Auth + rules (see README).</p></div>`;
+ const tabs=[["dashboard","Dashboard"],["apps","Applications"],["categories","Categories & Tags"],["media","Media Library"],["reviews","Reviews & Reports"],["analytics","Analytics"],["settings","Settings"],["backup","Import / Export"],["logs","Audit Log"]];
+ return`<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px"><h1 style="margin:0">Admin Control Center</h1>
+ <span><span class="badge pub">${esc(DB.admin.name)}</span> <button class="btn small" onclick="adminLogout()">Sign out</button></span></div>
+ <div class="tabs">${tabs.map(t=>`<button class="tab ${adminTab===t[0]?"active":""}" onclick="adminTab='${t[0]}';editingId=null;render()">${t[1]}</button>`).join("")}</div>
+ <div style="margin-top:18px">${adminTabHTML()}</div>`}
+function adminLogin(){const p=$("#ad-pass").value;
+ if(hashPw(p)===DB.admin.passHash){sessionStorage.setItem("nexora_admin","1");
+  DB.logins.unshift({id:uid(),at:new Date().toISOString(),ok:true});audit("login","Admin signed in");toast("Welcome back");render()}
+ else{DB.logins.unshift({id:uid(),at:new Date().toISOString(),ok:false});save();toast("Wrong password")}}
+function adminLogout(){sessionStorage.removeItem("nexora_admin");audit("logout","");render()}
+function adminTabHTML(){
+ if(adminTab==="dashboard"){const pub=publishedApps().length,draft=DB.apps.filter(a=>a.status==="draft").length,
+  dl=DB.events.filter(e=>e.type==="download_click").length,views=DB.events.filter(e=>e.type==="view").length;
+  const top=[...DB.apps].sort((a,b)=>b.downloads-a.downloads).slice(0,5);
+  return`<div class="kpis">
+  <div class="kpi"><b>${DB.apps.length}</b><span class="muted">Total apps</span></div>
+  <div class="kpi"><b>${pub}</b><span class="muted">Published</span></div>
+  <div class="kpi"><b>${draft}</b><span class="muted">Drafts</span></div>
+  <div class="kpi"><b>${dl}</b><span class="muted">Download clicks</span></div>
+  <div class="kpi"><b>${views}</b><span class="muted">App views</span></div>
+  <div class="kpi"><b>${DB.reviews.filter(r=>r.status==="pending").length}</b><span class="muted">Pending reviews</span></div>
+  <div class="kpi"><b>${DB.reports.filter(r=>r.status==="open").length}</b><span class="muted">Open reports</span></div></div>
+  <div class="panel"><h3>Most downloaded</h3>${top.map(a=>`<div class="listrow">${iconHTML(a)}<div style="flex:1"><b>${esc(a.name)}</b><div class="muted small">${a.downloads} clicks • ${a.views} views • ${esc(a.status)}</div></div></div>`).join("")}
+  <p class="muted small">Real local events only — no fabricated statistics. Download clicks are not verified completed downloads.</p></div>`}
+ if(adminTab==="apps")return editingId!==null?appForm(editingId):adminAppsList();
+ if(adminTab==="categories")return adminCategories();
+ if(adminTab==="media")return adminMedia();
+ if(adminTab==="reviews")return adminReviews();
+ if(adminTab==="analytics")return adminAnalytics();
+ if(adminTab==="settings")return adminSettings();
+ if(adminTab==="backup")return adminBackup();
+ if(adminTab==="logs")return`<div class="panel"><h3>Login history</h3>${DB.logins.slice(0,20).map(l=>`<p class="small">${fmtDate(l.at)} ${new Date(l.at).toLocaleTimeString()} — ${l.ok?"✅ success":"❌ failed"}</p>`).join("")||'<p class="muted">None yet.</p>'}
+ <h3>Activity audit log</h3>${DB.audit.slice(0,50).map(l=>`<p class="small"><b>${esc(l.action)}</b> ${esc(l.detail)} <span class="muted">${fmtDate(l.at)}</span></p>`).join("")||'<p class="muted">None yet.</p>'}</div>`;
+ return""}
+function adminAppsList(){const q=(window._aq||"").toLowerCase(),st=window._ast||"";
+ let apps=DB.apps.filter(a=>(!q||a.name.toLowerCase().includes(q))&&(!st||a.status===st));
+ return`<div class="toolbar"><input placeholder="Search applications…" value="${esc(window._aq||"")}" oninput="window._aq=this.value;render();this.focus()">
+ <select onchange="window._ast=this.value;render()"><option value="">All statuses</option>${["published","draft","scheduled","archived"].map(s=>`<option ${st===s?"selected":""}>${s}</option>`).join("")}</select>
+ <button class="btn primary" onclick="editingId='new';render()">+ New application</button></div>
+ ${apps.map(a=>`<div class="listrow">${iconHTML(a)}<div style="flex:1"><b>${esc(a.name)}</b> <span class="badge ${a.status==="published"?"pub":a.status==="archived"?"arch":"draft"}">${esc(a.status)}</span>${a.featured?' <span class="badge">★ featured</span>':""}
+ <div class="muted small">${esc(a.category)} • v${esc(a.version)} • ${a.downloads} clicks • updated ${fmtDate(a.updatedAt)}</div></div>
+ <span style="display:flex;gap:6px;flex-wrap:wrap">
+ <button class="btn small" onclick="editingId='${a.id}';render()">Edit</button>
+ <a class="btn small" href="#/app/${esc(a.slug)}">Preview</a>
+ <button class="btn small" onclick="setStatus('${a.id}','${a.status==="published"?"draft":"published"}')">${a.status==="published"?"Unpublish":"Publish"}</button>
+ <button class="btn small" onclick="setStatus('${a.id}','archived')">Archive</button>
+ <button class="btn small danger" onclick="deleteApp('${a.id}')">Delete</button></span></div>`).join("")||'<div class="empty">No applications match.</div>'}`}
+function setStatus(id,st){const a=DB.apps.find(x=>x.id===id);a.status=st;a.updatedAt=new Date().toISOString();save();audit("status",a.name+" → "+st);toast(a.name+" → "+st);render()}
+function deleteApp(id){const a=DB.apps.find(x=>x.id===id);if(!confirm("Delete "+a.name+" permanently?"))return;
+ DB.apps=DB.apps.filter(x=>x.id!==id);save();audit("delete",a.name);toast("Deleted");render()}
+
+function appForm(id){const isNew=id==="new";
+ const a=isNew?{name:"",developer:"MD RATUL",iconEmoji:"📦",color:"#2563eb,#7c3aed",short:"",description:"",category:DB.categories[0]?.name||"Tools",
+ tags:[],platform:"Android",devices:"Android 8+",version:"1.0",releaseDate:today(),size:"",format:"APK",checksum:"",minReq:"Android 8+",recReq:"",
+ features:[],install:"",changelog:"",downloadUrl:"",downloadType:"direct",status:"draft",scheduledAt:"",featured:false,seoTitle:"",seoDesc:"",screenshots:[],previewVideo:"",icon:""}
+ :DB.apps.find(x=>x.id===id);
+ window._edit=a;
+ const f=(label,key,type,val)=>`<div><label>${label}</label><input id="f-${key}" type="${type||"text"}" value="${esc(val??a[key]??"")}"></div>`;
+ return`<div class="panel"><h2>${isNew?"New application":"Edit: "+esc(a.name)}</h2>
+ <div class="formgrid">
+ ${f("App name *","name")}${f("Developer / publisher","developer")}${f("Icon emoji","iconEmoji")}${f("Icon gradient (color,color)","color")}
+ <div><label>Category</label><select id="f-category">${DB.categories.map(c=>`<option ${a.category===c.name?"selected":""}>${esc(c.name)}</option>`).join("")}</select></div>
+ <div><label>Platform</label><select id="f-platform">${["Android","Windows","Linux","macOS","Web App"].map(p=>`<option ${a.platform===p?"selected":""}>${p}</option>`).join("")}</select></div>
+ ${f("Tags (comma separated)","tags","text",a.tags.join(","))}${f("Supported devices","devices")}
+ ${f("Version","version")}${f("Release date","releaseDate","date")}${f("File size (e.g. 24 MB)","size")}
+ <div><label>Format</label><select id="f-format">${["APK","EXE","ZIP","HTML","XAPK","DMG","AppImage"].map(p=>`<option ${a.format===p?"selected":""}>${p}</option>`).join("")}</select></div>
+ ${f("Minimum requirements","minReq")}${f("Recommended requirements","recReq")}
+ ${f("Download URL (direct or external)","downloadUrl","url")}
+ <div><label>Download type</label><select id="f-downloadType"><option ${a.downloadType==="direct"?"selected":""}>direct</option><option ${a.downloadType==="external"?"selected":""}>external</option></select></div>
+ <div><label>Status</label><select id="f-status">${["draft","scheduled","published","archived"].map(s=>`<option ${a.status===s?"selected":""}>${s}</option>`).join("")}</select></div>
+ ${f("Scheduled publish (if scheduled)","scheduledAt","datetime-local",a.scheduledAt?a.scheduledAt.slice(0,16):"")}
+ <div><label>Featured on homepage</label><select id="f-featured"><option value="">No</option><option value="1" ${a.featured?"selected":""}>Yes</option></select></div>
+ ${f("SEO title","seoTitle")}${f("SEO description","seoDesc")}
+ ${f("Preview video URL (10s)","previewVideo","url")}${f("Checksum SHA-256","checksum")}
+ </div>
+ <label>Short description</label><input id="f-short" value="${esc(a.short)}">
+ <label>Full description</label><textarea id="f-description" rows="5">${esc(a.description)}</textarea>
+ <label>Features (one per line)</label><textarea id="f-features" rows="4">${esc(a.features.join("\n"))}</textarea>
+ <label>Installation instructions</label><textarea id="f-install" rows="2">${esc(a.install)}</textarea>
+ <label>Changelog / release notes</label><textarea id="f-changelog" rows="2">${esc(a.changelog)}</textarea>
+ <h3>Upload release file</h3>
+ <p class="muted small">Allowed: ${esc(DB.settings.allowedExt)} • Max ${DB.settings.maxUploadMB} MB. Local build validates + hashes the file and stores metadata; the file itself must be hosted (Firebase Storage / GitHub Releases) and its URL pasted above. Never promise unlimited storage.</p>
+ <input type="file" id="up-file">
+ <div class="progress" style="margin:10px 0"><i id="up-bar"></i></div><p class="small muted" id="up-msg"></p>
+ <button class="btn" onclick="handleUpload()">Validate &amp; hash file</button>
+ <button class="btn" onclick="document.getElementById('up-file').value='';document.getElementById('up-bar').style.width='0';document.getElementById('up-msg').textContent='Upload cancelled.'">Cancel upload</button>
+ <h3>Screenshots / icon images</h3>
+ <input type="file" id="up-shots" accept="image/*" multiple>
+ <button class="btn" onclick="handleShots()">Add screenshots</button>
+ <span class="muted small">${(a.screenshots||[]).length} screenshot(s) attached</span>
+ ${!isNew?versionsEditor(a):""}
+ <p style="display:flex;gap:9px;flex-wrap:wrap;margin-top:20px">
+ <button class="btn primary" onclick="saveApp('${id}')">Save application</button>
+ <button class="btn" onclick="editingId=null;render()">Back to list</button></p></div>`}
+async function handleUpload(){const inp=$("#up-file"),file=inp.files[0],msg=$("#up-msg"),bar=$("#up-bar");
+ if(!file)return msg.textContent="Choose a file first.";
+ const ext=file.name.split(".").pop().toLowerCase(),allowed=DB.settings.allowedExt.split(",").map(s=>s.trim());
+ if(!allowed.includes(ext))return msg.textContent="❌ ."+ext+" is not in the allowed list ("+allowed.join(", ")+").";
+ if(file.size>DB.settings.maxUploadMB*1024*1024)return msg.textContent="❌ File is larger than "+DB.settings.maxUploadMB+" MB limit.";
+ const dup=DB.apps.some(a=>a.checksum&&window._pendingHash&&a.checksum===window._pendingHash);
+ bar.style.width="30%";msg.textContent="Reading "+file.name+" ("+(file.size/1048576).toFixed(2)+" MB, "+(file.type||"unknown MIME")+")…";
+ try{const buf=await file.arrayBuffer();bar.style.width="70%";
+  const hash=await sha256(buf);bar.style.width="100%";
+  const isDup=DB.apps.some(a=>a.checksum===hash);
+  $("#f-checksum").value=hash;$("#f-size").value=(file.size/1048576).toFixed(1)+" MB";
+  msg.textContent="✅ Validated. SHA-256 saved to the form."+(isDup?" ⚠️ Duplicate: another app has the same hash.":"")+" Host the file and paste its URL in Download URL, then Save.";
+  audit("upload-validate",file.name);
+ }catch(e){bar.style.width="0";msg.textContent="❌ Upload failed: "+e.message+" — try again (retry)."}
+}
+function handleShots(){const files=[...$("#up-shots").files];if(!files.length)return toast("Choose image files first.");
+ let done=0;files.forEach(file=>{if(!file.type.startsWith("image/"))return;
+  const r=new FileReader();r.onload=()=>{window._edit.screenshots=window._edit.screenshots||[];
+   window._edit.screenshots.push(r.result);DB.media.unshift({id:uid(),name:file.name,type:file.type,size:file.size,at:new Date().toISOString(),data:r.result});
+   if(++done===files.length){save();toast("Screenshots added — now Save application.");render()}};r.readAsDataURL(file)})}
+function versionsEditor(a){return`<h3>Versions</h3>
+ <table><tr><th>Version</th><th>Date</th><th>Notes</th><th>Current</th><th></th></tr>
+ ${a.versions.map(v=>`<tr><td>v${esc(v.version)}</td><td>${fmtDate(v.date)}</td><td>${esc(v.notes||"")}</td><td>${v.current?"✅":""}</td>
+ <td>${v.current?"":`<button class="btn small" onclick="rollbackVersion('${a.id}','${v.id}')">Make current (rollback)</button>`}</td></tr>`).join("")}</table>
+ <div class="formgrid"><div><label>New version number</label><input id="nv-num"></div>
+ <div><label>New version download URL</label><input id="nv-url"></div>
+ <div><label>Release notes</label><input id="nv-notes"></div></div>
+ <p><button class="btn" onclick="addVersion('${a.id}')">Publish new version</button></p>
+ <p class="muted small">Compare: current v${esc(a.version)} — ${esc(a.changelog||"no notes")}.</p>`}
+function addVersion(appId){const a=DB.apps.find(x=>x.id===appId),num=$("#nv-num").value.trim();
+ if(!num)return toast("Enter the new version number.");
+ a.versions.forEach(v=>v.current=false);
+ a.versions.unshift({id:uid(),version:num,date:today(),size:$("#f-size").value,checksum:$("#f-checksum").value,notes:$("#nv-notes").value,minOS:a.minReq,url:$("#nv-url").value.trim(),current:true});
+ a.version=num;a.releaseDate=today();a.changelog=$("#nv-notes").value;if($("#nv-url").value.trim())a.downloadUrl=$("#nv-url").value.trim();
+ a.updatedAt=new Date().toISOString();save();audit("version",a.name+" v"+num);toast("Version v"+num+" published");render()}
+function rollbackVersion(appId,vid){const a=DB.apps.find(x=>x.id===appId),v=a.versions.find(x=>x.id===vid);
+ a.versions.forEach(x=>x.current=x.id===vid);a.version=v.version;if(v.url)a.downloadUrl=v.url;
+ a.updatedAt=new Date().toISOString();save();audit("rollback",a.name+" → v"+v.version);toast("Rolled back to v"+v.version);render()}
+function saveApp(id){const g=k=>document.getElementById("f-"+k).value.trim();
+ const name=g("name");if(!name)return toast("App name is required.");
+ const data={name,developer:g("developer"),iconEmoji:g("iconEmoji")||"📦",color:g("color"),category:g("category"),platform:g("platform"),
+ tags:g("tags").split(",").map(s=>s.trim()).filter(Boolean),devices:g("devices"),version:g("version"),releaseDate:g("releaseDate")||today(),
+ size:g("size"),format:g("format"),minReq:g("minReq"),recReq:g("recReq"),downloadUrl:g("downloadUrl"),downloadType:g("downloadType"),
+ status:g("status"),scheduledAt:g("scheduledAt")?new Date(g("scheduledAt")).toISOString():"",featured:!!g("featured"),
+ seoTitle:g("seoTitle")||name+" — NEXORA",seoDesc:g("seoDesc"),previewVideo:g("previewVideo"),checksum:g("checksum"),
+ short:g("short"),description:g("description"),features:g("features").split("\n").map(s=>s.trim()).filter(Boolean),
+ install:g("install"),changelog:g("changelog"),screenshots:window._edit.screenshots||[],icon:window._edit.icon||"",cover:""};
+ const dup=DB.apps.find(a=>a.name.toLowerCase()===name.toLowerCase()&&a.id!==id);
+ if(dup&&!confirm("Another app already has this name. Save anyway?"))return;
+ if(id==="new"){const nid=uid();DB.apps.unshift({id:nid,slug:slugify(name),views:0,downloads:0,ratingSum:0,ratingCount:0,order:0,
+   createdAt:new Date().toISOString(),updatedAt:new Date().toISOString(),
+   versions:[{id:uid(),version:data.version,date:data.releaseDate,size:data.size,checksum:data.checksum,notes:data.changelog,minOS:data.minReq,url:data.downloadUrl,current:true}],...data});
+  audit("create",name)}
+ else{const a=DB.apps.find(x=>x.id===id);Object.assign(a,data);a.slug=slugify(name);a.updatedAt=new Date().toISOString();audit("edit",name)}
+ DB.tags=[...new Set(DB.apps.flatMap(a=>a.tags))];save();editingId=null;toast("Saved: "+name);render()}
+
+function adminCategories(){return`<div class="panel"><h3>Categories</h3>
+ ${DB.categories.sort((a,b)=>a.order-b.order).map(c=>`<div class="listrow"><span style="font-size:24px">${esc(c.icon)}</span>
+ <div style="flex:1"><b>${esc(c.name)}</b><div class="muted small">${DB.apps.filter(a=>a.category===c.name).length} app(s) • ${c.enabled?"enabled":"disabled"}</div></div>
+ <button class="btn small" onclick="moveCat('${c.id}',-1)">↑</button><button class="btn small" onclick="moveCat('${c.id}',1)">↓</button>
+ <button class="btn small" onclick="toggleCat('${c.id}')">${c.enabled?"Disable":"Enable"}</button>
+ <button class="btn small danger" onclick="deleteCat('${c.id}')">Delete</button></div>`).join("")}
+ <div class="formgrid"><div><label>New category name</label><input id="nc-name"></div>
+ <div><label>Icon emoji</label><input id="nc-icon" value="📦"></div></div>
+ <p><button class="btn primary" onclick="addCat()">Add category</button></p>
+ <h3>Tags</h3><p>${DB.tags.map(t=>`<span class="badge">${esc(t)}</span>`).join(" ")||'<span class="muted">No tags.</span>'}</p></div>`}
+function addCat(){const n=$("#nc-name").value.trim();if(!n)return toast("Enter a category name.");
+ DB.categories.push({id:uid(),name:n,slug:slugify(n),icon:$("#nc-icon").value||"📦",enabled:true,order:DB.categories.length});
+ save();audit("category-add",n);render()}
+function toggleCat(id){const c=DB.categories.find(x=>x.id===id);c.enabled=!c.enabled;save();render()}
+function moveCat(id,d){const c=DB.categories.find(x=>x.id===id);c.order+=d;save();render()}
+function deleteCat(id){const c=DB.categories.find(x=>x.id===id);
+ if(DB.apps.some(a=>a.category===c.name))return toast("Apps use this category — move them first.");
+ if(!confirm("Delete category "+c.name+"?"))return;DB.categories=DB.categories.filter(x=>x.id!==id);save();render()}
+function adminMedia(){return`<div class="panel"><h3>Media library</h3>
+ <p class="muted small">Images added from an app's editor appear here. Storage in this local build is browser storage — production uses Firebase Storage.</p>
+ ${DB.media.length?`<div class="grid">${DB.media.map(m=>`<div class="card">${m.data?`<img src="${m.data}" style="width:100%;height:110px;object-fit:cover;border-radius:12px" alt="">`:""}
+ <p class="small"><b>${esc(m.name)}</b><br><span class="muted">${(m.size/1024).toFixed(0)} KB • ${fmtDate(m.at)}</span></p>
+ <button class="btn small danger" onclick="deleteMedia('${m.id}')">Delete</button></div>`).join("")}</div>`:'<div class="empty">No media yet. Add screenshots from an app editor.</div>'}</div>`}
+function deleteMedia(id){DB.media=DB.media.filter(m=>m.id!==id);save();render()}
+function adminReviews(){const pend=DB.reviews.filter(r=>r.status==="pending"),all=DB.reviews;
+ return`<div class="panel"><h3>Review moderation (${pend.length} pending)</h3>
+ ${all.map(r=>{const a=DB.apps.find(x=>x.id===r.appId);return`<div class="listrow"><div style="flex:1"><b>${esc(r.name)}</b> <span class="stars">${"★".repeat(r.stars)}</span>
+ <span class="badge">${esc(r.status)}</span><div class="muted">${esc(r.text)}</div><small class="muted">${a?esc(a.name):""} • ${fmtDate(r.at)}</small></div>
+ ${r.status!=="approved"?`<button class="btn small green" onclick="moderateReview('${r.id}',true)">Approve</button>`:""}
+ ${r.status!=="rejected"?`<button class="btn small danger" onclick="moderateReview('${r.id}',false)">Reject</button>`:""}</div>`}).join("")||'<p class="muted">No reviews yet.</p>'}
+ <h3>Reports &amp; contact messages</h3>
+ ${DB.reports.map(r=>{const a=DB.apps.find(x=>x.id===r.appId);return`<div class="listrow"><div style="flex:1"><b>${esc(r.type)}</b> <span class="badge">${esc(r.status)}</span>
+ <div class="muted">${esc(r.text)}</div><small class="muted">${a?esc(a.name):""} • ${fmtDate(r.at)}</small></div>
+ ${r.status==="open"?`<button class="btn small" onclick="closeReport('${r.id}')">Mark resolved</button>`:""}</div>`}).join("")||'<p class="muted">No reports.</p>'}</div>`}
+function moderateReview(id,ok){const r=DB.reviews.find(x=>x.id===id);const a=DB.apps.find(x=>x.id===r.appId);
+ if(ok&&r.status!=="approved"&&a){a.ratingSum+=r.stars;a.ratingCount++}
+ if(!ok&&r.status==="approved"&&a){a.ratingSum-=r.stars;a.ratingCount=Math.max(0,a.ratingCount-1)}
+ r.status=ok?"approved":"rejected";save();audit("review",r.status);render()}
+function closeReport(id){DB.reports.find(r=>r.id===id).status="resolved";save();render()}
+function adminAnalytics(){const now=Date.now(),day=864e5;
+ const dl=DB.events.filter(e=>e.type==="download_click");
+ const perDay=[...Array(14)].map((_,i)=>{const d=new Date(now-(13-i)*day).toISOString().slice(0,10);
+  return[d,dl.filter(e=>e.at.slice(0,10)===d).length]});
+ const max=Math.max(1,...perDay.map(x=>x[1]));
+ const byCat={};dl.forEach(e=>{const a=DB.apps.find(x=>x.id===e.appId);if(a)byCat[a.category]=(byCat[a.category]||0)+1});
+ const broken=DB.reports.filter(r=>r.type.includes("Broken"));
+ return`<div class="kpis">
+ <div class="kpi"><b>${dl.filter(e=>now-new Date(e.at)<day).length}</b><span class="muted">Clicks today</span></div>
+ <div class="kpi"><b>${dl.filter(e=>now-new Date(e.at)<7*day).length}</b><span class="muted">Clicks 7 days</span></div>
+ <div class="kpi"><b>${dl.filter(e=>now-new Date(e.at)<30*day).length}</b><span class="muted">Clicks 30 days</span></div>
+ <div class="kpi"><b>${DB.events.filter(e=>e.type==="view").length}</b><span class="muted">Total views</span></div>
+ <div class="kpi"><b>${broken.length}</b><span class="muted">Broken-link reports</span></div></div>
+ <div class="panel"><h3>Download clicks — last 14 days</h3>
+ <div class="bars">${perDay.map(x=>`<i title="${x[0]}: ${x[1]}" style="height:${Math.max(3,x[1]/max*100)}%"></i>`).join("")}</div>
+ <h3>Clicks by category</h3>${Object.entries(byCat).map(([k,v])=>`<p>${esc(k)} — <b>${v}</b></p>`).join("")||'<p class="muted">No download clicks yet.</p>'}
+ <h3>Storage / quota</h3><p class="muted">Local data size: ${(JSON.stringify(DB).length/1024).toFixed(1)} KB in browser storage.
+ Production quota depends on your Firebase plan — check Firebase Console for Storage/Firestore usage and set billing alerts there. NEXORA cannot verify completed external downloads, only clicks.</p></div>`}
+function adminSettings(){const s=DB.settings;const f=(l,k)=>`<div><label>${l}</label><input id="s-${k}" value="${esc(s[k]??"")}"></div>`;
+ return`<div class="panel"><h3>Website settings</h3><div class="formgrid">
+ ${f("Site name","siteName")}${f("Tagline","tagline")}${f("Contact email","contactEmail")}
+ ${f("Facebook URL","facebook")}${f("Telegram URL","telegram")}${f("TikTok URL","tiktok")}
+ ${f("Announcement bar (empty = off)","announcement")}
+ <div><label>Maintenance mode</label><select id="s-maintenance"><option value="">Off</option><option value="1" ${s.maintenance?"selected":""}>On</option></select></div>
+ <div><label>Allow reviews</label><select id="s-allowReviews"><option value="1" ${s.allowReviews?"selected":""}>Yes</option><option value="" ${!s.allowReviews?"selected":""}>No</option></select></div>
+ ${f("Max upload MB","maxUploadMB")}${f("Allowed extensions","allowedExt")}
+ </div><label>About text</label><textarea id="s-about" rows="3">${esc(s.about)}</textarea>
+ <p><button class="btn primary" onclick="saveSettings()">Save settings</button></p>
+ <h3>Admin profile &amp; password</h3>
+ <div class="formgrid"><div><label>Admin name</label><input id="s-adminname" value="${esc(DB.admin.name)}"></div>
+ <div><label>New password (leave empty to keep)</label><input id="s-newpass" type="password"></div></div>
+ <p><button class="btn" onclick="saveAdminProfile()">Save profile / password</button></p>
+ <p class="muted small">Production: use Firebase Authentication (email/password + optional 2FA) and enforce owner-only writes in Firestore/Storage rules — see README.</p></div>`}
+function saveSettings(){["siteName","tagline","contactEmail","facebook","telegram","tiktok","announcement","allowedExt"].forEach(k=>DB.settings[k]=$("#s-"+k).value.trim());
+ DB.settings.about=$("#s-about").value.trim();DB.settings.maintenance=!!$("#s-maintenance").value;
+ DB.settings.allowReviews=!!$("#s-allowReviews").value;DB.settings.maxUploadMB=Math.max(1,+$("#s-maxUploadMB").value||200);
+ save();audit("settings","");toast("Settings saved");render()}
+function saveAdminProfile(){DB.admin.name=$("#s-adminname").value.trim()||DB.admin.name;
+ const p=$("#s-newpass").value;if(p){if(p.length<8)return toast("Password must be at least 8 characters.");DB.admin.passHash=hashPw(p)}
+ save();audit("profile","");toast("Profile saved");render()}
+function adminBackup(){return`<div class="panel"><h3>Backup, import &amp; export</h3>
+ <p class="muted">Export downloads the full catalog + settings as JSON (metadata backup). Import replaces current data — export first.</p>
+ <p style="display:flex;gap:9px;flex-wrap:wrap">
+ <button class="btn primary" onclick="exportJSON()">Export backup JSON</button>
+ <button class="btn" onclick="exportSitemap()">Generate sitemap.xml</button></p>
+ <label>Import backup JSON</label><input type="file" id="imp-file" accept=".json,application/json">
+ <p><button class="btn" onclick="importJSON()">Import &amp; replace data</button></p>
+ <h3>Danger zone</h3><p><button class="btn danger" onclick="resetDemo()">Reset to seeded catalog</button></p>
+ <p class="muted small">Production backup: Firestore export + Storage backup on a schedule, with restore tests — see README. A backup is only real after a tested restore.</p></div>`}
+function downloadText(name,text,type){const a=document.createElement("a");
+ a.href=URL.createObjectURL(new Blob([text],{type:type||"text/plain"}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
+function exportJSON(){downloadText("nexora-backup-"+today()+".json",JSON.stringify(DB,null,2),"application/json");audit("export","backup")}
+function exportSitemap(){const base=location.href.split("#")[0];
+ const urls=["", "#/explore","#/categories",...publishedApps().map(a=>"#/app/"+a.slug)];
+ downloadText("sitemap.xml",'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+
+ urls.map(u=>`  <url><loc>${base}${u}</loc></url>`).join("\n")+"\n</urlset>","application/xml");toast("Sitemap generated (published pages only)")}
+function importJSON(){const file=$("#imp-file").files[0];if(!file)return toast("Choose a backup JSON file.");
+ if(!confirm("Replace ALL current data with this backup?"))return;
+ file.text().then(t=>{const data=JSON.parse(t);if(!data.apps||!data.settings)throw new Error("Not a NEXORA backup");
+  DB=data;save();audit("import","backup");toast("Import complete");render()}).catch(e=>toast("Import failed: "+e.message))}
+function resetDemo(){if(!confirm("Reset everything to the seeded 12-app catalog?"))return;
+ DB=seedDB();save();toast("Catalog reset");render()}
+
+function render(){const{parts,q}=parseRoute();const pub=publishedApps();let html;
+ document.title="NEXORA Software Hub — Download Apps by MD RATUL";
+ if(DB.settings.maintenance&&parts[0]!=="admin"&&!isAdmin()){
+  navHTML("");$("#app").innerHTML=`<div class="empty"><h1>🔧 Maintenance</h1><p>NEXORA is being updated by the owner. Please come back soon.</p></div>`;return}
+ if(!parts.length)html=homePage();
+ else if(parts[0]==="explore")html=explorePage(q);
+ else if(parts[0]==="categories")html=categoriesPage();
+ else if(parts[0]==="app")html=detailPage(parts[1]||"");
+ else if(parts[0]==="latest")html=listPage("Latest Releases",[...pub].sort((a,b)=>b.releaseDate.localeCompare(a.releaseDate)).slice(0,24),"Latest");
+ else if(parts[0]==="popular")html=listPage("Popular Applications",[...pub].sort((a,b)=>b.downloads-a.downloads).slice(0,24),"Popular");
+ else if(parts[0]==="updated")html=listPage("Recently Updated",[...pub].sort((a,b)=>b.updatedAt.localeCompare(a.updatedAt)).slice(0,24),"Updated");
+ else if(parts[0]==="featured")html=listPage("Featured Applications",pub.filter(a=>a.featured),"Featured");
+ else if(parts[0]==="search")html=searchPage(q);
+ else if(parts[0]==="favorites")html=listPage("Favorites",pub.filter(a=>DB.favorites.includes(a.id)),"Favorites");
+ else if(parts[0]==="admin")html=adminPage();
+ else if(parts[0]==="download-error")html=downloadError(parts[1]||"");
+ else html=legalPages(parts[0])||notFound();
+ $("#app").innerHTML=html;window.scrollTo(0,0);
+ const sq=$("#sq");if(sq&&q.get("q"))sq.value=q.get("q");
+}
+window.addEventListener("hashchange",()=>{detailTab="desc";window._viewed=null;render()});
+window.addEventListener("online",()=>toast("Back online"));
+window.addEventListener("offline",()=>toast("You are offline — browsing cached pages; downloads need internet."));
+if("serviceWorker" in navigator&&location.protocol.startsWith("http")){
+ navigator.serviceWorker.register("sw.js").catch(()=>{/* sw.js ships with hosting; see README */});}
+save();render();
+</script>
+</body>
+</html>

@@ -1,0 +1,27 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    function isOwner() {
+      return request.auth != null && request.auth.uid == "OWNER_UID_HERE";
+    }
+    function allowedFile() {
+      return request.resource.size <= 200 * 1024 * 1024
+        && request.resource.contentType.matches(
+          "application/(vnd.android.package-archive|zip|octet-stream|x-msdownload|pdf)"
+          + "|text/html|image/(png|jpeg|webp)|video/mp4");
+    }
+    // Published release files + media: public read, owner-only write.
+    match /apps/{allPaths=**} {
+      allow read: if true;
+      allow write: if isOwner() && allowedFile();
+    }
+    match /media/{allPaths=**} {
+      allow read: if true;
+      allow write: if isOwner() && allowedFile();
+    }
+    // Anything else: owner only.
+    match /{allPaths=**} {
+      allow read, write: if isOwner();
+    }
+  }
+}
