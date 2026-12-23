@@ -214,22 +214,29 @@ footer{border-top:1px solid var(--line)}
 /* Live video background (IMEI INFO PRO bg.mp4) — all pages */
 html{background:var(--bg)}
 body{background:transparent}
-#bgvideo{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;pointer-events:none}
+#bgvideo{position:fixed;inset:0;width:100vw;height:100vh;height:100dvh;object-fit:cover;object-position:center center;z-index:0;pointer-events:none}
+@media(orientation:portrait){#bgvideo{object-position:center center}}
+@media(orientation:landscape){#bgvideo{object-position:center center}}
+html[data-live=off] #bgvideo,html[data-live=off] #bgoverlay{display:none}
+.livebtn{display:inline-flex;align-items:center;gap:5px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.16);color:#fff;border-radius:999px;padding:7px 11px;font-weight:800;font-size:12px;cursor:pointer;white-space:nowrap;backdrop-filter:blur(6px)}
+.livebtn[aria-pressed=false]{opacity:.65;background:rgba(0,0,0,.18)}
+.livebtn:focus-visible{outline:2px solid #fff;outline-offset:2px}
+@media(max-width:560px){.livebtn{padding:6px 8px;font-size:11px}}
 #bgoverlay{position:fixed;inset:0;z-index:0;pointer-events:none;background:linear-gradient(180deg,rgba(7,11,29,.78),rgba(7,11,29,.86) 55%,rgba(7,11,29,.92)),radial-gradient(900px 500px at 85% -10%,rgba(168,85,247,.28),transparent),radial-gradient(700px 420px at 0 0,rgba(249,115,22,.20),transparent)}
 html[data-theme=light] #bgvideo{opacity:.5}
 html[data-theme=light] #bgoverlay{background:linear-gradient(180deg,rgba(244,246,255,.82),rgba(244,246,255,.90)),radial-gradient(900px 500px at 85% -10%,rgba(168,85,247,.20),transparent),radial-gradient(700px 420px at 0 0,rgba(249,115,22,.16),transparent)}
 #announce,main,footer{position:relative;z-index:1}
 footer{background:color-mix(in srgb,var(--bg2) 88%,transparent);backdrop-filter:blur(10px)}
-@media(prefers-reduced-motion:reduce){#bgvideo{display:none}}
 </style>
 </head>
 <body>
-<video id="bgvideo" src="media/bg.mp4" autoplay muted loop playsinline preload="auto" aria-hidden="true" tabindex="-1"></video>
+<video id="bgvideo" src="media/bg.mp4" muted loop playsinline preload="auto" aria-hidden="true" tabindex="-1"></video>
 <div id="bgoverlay" aria-hidden="true"></div>
 <div id="announce"></div>
 <header><nav class="nav" aria-label="Main">
 <a class="logo" href="#/">NEXORA<small>SOFTWARE HUB</small></a>
 <div class="navlinks" id="navlinks"></div>
+<button class="livebtn" id="livebtn" onclick="toggleLiveBg()" aria-label="Toggle live animation background" aria-pressed="true" title="Live Animation">▶ Live</button>
 <button class="iconbtn" onclick="toggleTheme()" aria-label="Toggle theme">◐</button>
 </nav></header>
 <main id="app" tabindex="-1"><div class="empty">Loading NEXORA…</div></main>
@@ -242,13 +249,16 @@ footer{background:color-mix(in srgb,var(--bg2) 88%,transparent);backdrop-filter:
 <nav class="bottomnav"><div id="bottomnav"></div></nav>
 <div id="overlay"></div>
 <script>
-(function(){var v=document.getElementById("bgvideo");if(!v)return;
-var reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)");
-function sync(){if(reduce&&reduce.matches){v.pause();v.removeAttribute("autoplay");return}
+(function(){var v=document.getElementById("bgvideo"),b=document.getElementById("livebtn");if(!v)return;
+var saved=null;try{saved=localStorage.getItem("nexora_live_bg")}catch(e){}
+var on=saved!=="off"; /* default ON for first-time visitors */
+function apply(){document.documentElement.dataset.live=on?"on":"off";
+if(b){b.setAttribute("aria-pressed",on?"true":"false");b.textContent=on?"▶ Live":"⏸ Live"}
+if(!on){v.pause();return}
 if(document.hidden){v.pause()}else{var p=v.play();if(p&&p.catch)p.catch(function(){})}}
-document.addEventListener("visibilitychange",sync);
-if(reduce&&reduce.addEventListener)reduce.addEventListener("change",sync);
-sync();})();
+window.toggleLiveBg=function(){on=!on;try{localStorage.setItem("nexora_live_bg",on?"on":"off")}catch(e){}apply()};
+document.addEventListener("visibilitychange",apply);
+apply();})();
 </script>
 <script>
 "use strict";
