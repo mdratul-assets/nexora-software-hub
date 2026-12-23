@@ -1,5 +1,5 @@
 // NEXORA service worker: cache public shell only. Never cache admin data.
-const CACHE = "nexora-v1";
+const CACHE = "nexora-v3";
 const SHELL = ["./", "./index.html", "./manifest.webmanifest", "./icon.svg"];
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
