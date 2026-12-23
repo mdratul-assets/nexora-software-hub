@@ -222,11 +222,25 @@ html[data-live=off] #bgvideo,html[data-live=off] #bgoverlay{display:none}
 .livebtn[aria-pressed=false]{opacity:.65;background:rgba(0,0,0,.18)}
 .livebtn:focus-visible{outline:2px solid #fff;outline-offset:2px}
 @media(max-width:560px){.livebtn{padding:6px 8px;font-size:11px}}
-#bgoverlay{position:fixed;inset:0;z-index:0;pointer-events:none;background:linear-gradient(180deg,rgba(7,11,29,.78),rgba(7,11,29,.86) 55%,rgba(7,11,29,.92)),radial-gradient(900px 500px at 85% -10%,rgba(168,85,247,.28),transparent),radial-gradient(700px 420px at 0 0,rgba(249,115,22,.20),transparent)}
-html[data-theme=light] #bgvideo{opacity:.5}
-html[data-theme=light] #bgoverlay{background:linear-gradient(180deg,rgba(244,246,255,.82),rgba(244,246,255,.90)),radial-gradient(900px 500px at 85% -10%,rgba(168,85,247,.20),transparent),radial-gradient(700px 420px at 0 0,rgba(249,115,22,.16),transparent)}
+#bgoverlay{position:fixed;inset:0;z-index:0;pointer-events:none;background:linear-gradient(180deg,rgba(7,11,29,.35),rgba(7,11,29,.42) 55%,rgba(7,11,29,.50)),radial-gradient(900px 500px at 85% -10%,rgba(168,85,247,.18),transparent),radial-gradient(700px 420px at 0 0,rgba(249,115,22,.14),transparent)}
+html[data-theme=light] #bgvideo{opacity:.85}
+html[data-theme=light] #bgoverlay{background:linear-gradient(180deg,rgba(244,246,255,.38),rgba(244,246,255,.50)),radial-gradient(900px 500px at 85% -10%,rgba(168,85,247,.14),transparent),radial-gradient(700px 420px at 0 0,rgba(249,115,22,.10),transparent)}
 #announce,main,footer{position:relative;z-index:1}
 footer{background:color-mix(in srgb,var(--bg2) 88%,transparent);backdrop-filter:blur(10px)}
+/* Premium glass blur over live video — video clearly visible, blurred behind cards */
+html:not([data-live=off]) .card,html:not([data-live=off]) .listrow,html:not([data-live=off]) .panel,html:not([data-live=off]) .detailhero,html:not([data-live=off]) details,html:not([data-live=off]) .modalbox,html:not([data-live=off]) .devcard,html:not([data-live=off]) .kpi{background:linear-gradient(160deg,rgba(255,255,255,.10),rgba(255,255,255,.03)),rgba(18,14,46,.45);-webkit-backdrop-filter:blur(16px) saturate(160%);backdrop-filter:blur(16px) saturate(160%);border:1px solid rgba(255,255,255,.22);box-shadow:0 14px 36px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.18);text-shadow:0 1px 8px rgba(0,0,0,.55)}
+html:not([data-live=off]) .card{border-top:4px solid #f97316}
+html:not([data-live=off]) .card:nth-child(8n+2){border-top-color:#a855f7}html:not([data-live=off]) .card:nth-child(8n+3){border-top-color:#ec4899}
+html:not([data-live=off]) .card:nth-child(8n+4){border-top-color:#14b8a6}html:not([data-live=off]) .card:nth-child(8n+5){border-top-color:#f59e0b}
+html:not([data-live=off]) .card:nth-child(8n+6){border-top-color:#0ea5e9}html:not([data-live=off]) .card:nth-child(8n+7){border-top-color:#22c55e}
+html:not([data-live=off]) .card:nth-child(8n){border-top-color:#6366f1}
+html:not([data-live=off]) header{background:linear-gradient(90deg,rgba(249,115,22,.82),rgba(236,72,153,.82) 55%,rgba(168,85,247,.82));-webkit-backdrop-filter:blur(16px) saturate(160%);backdrop-filter:blur(16px) saturate(160%)}
+html:not([data-live=off]) footer,html:not([data-live=off]) .bottomnav{background:rgba(18,14,46,.45);-webkit-backdrop-filter:blur(16px) saturate(160%);backdrop-filter:blur(16px) saturate(160%);text-shadow:0 1px 8px rgba(0,0,0,.55)}
+html:not([data-live=off]) .sectionhead h2,html:not([data-live=off]) main>h1,html:not([data-live=off]) main>p{text-shadow:0 2px 12px rgba(0,0,0,.7)}
+html:not([data-live=off]) .hero{background:linear-gradient(120deg,rgba(249,115,22,.78),rgba(236,72,153,.78) 55%,rgba(168,85,247,.78));-webkit-backdrop-filter:blur(14px) saturate(160%);backdrop-filter:blur(14px) saturate(160%)}
+html[data-theme=light]:not([data-live=off]) .card,html[data-theme=light]:not([data-live=off]) .listrow,html[data-theme=light]:not([data-live=off]) .panel,html[data-theme=light]:not([data-live=off]) .detailhero,html[data-theme=light]:not([data-live=off]) details,html[data-theme=light]:not([data-live=off]) .modalbox,html[data-theme=light]:not([data-live=off]) .devcard,html[data-theme=light]:not([data-live=off]) .kpi{background:linear-gradient(160deg,rgba(255,255,255,.55),rgba(255,255,255,.30)),rgba(255,255,255,.45);border-color:rgba(255,255,255,.65);text-shadow:0 1px 6px rgba(255,255,255,.6)}
+html[data-theme=light]:not([data-live=off]) footer,html[data-theme=light]:not([data-live=off]) .bottomnav{background:rgba(255,255,255,.45);text-shadow:none}
+@media(max-width:760px){html:not([data-live=off]) .card,html:not([data-live=off]) .listrow,html:not([data-live=off]) .panel{-webkit-backdrop-filter:blur(12px) saturate(150%);backdrop-filter:blur(12px) saturate(150%)}}
 </style>
 </head>
 <body>
