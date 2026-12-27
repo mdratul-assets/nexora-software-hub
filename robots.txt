@@ -1,4 +1,6 @@
 User-agent: *
 Allow: /
-Disallow: /index.html#/admin
-Sitemap: ./sitemap.xml
+
+Sitemap: https://mdratul-assets.github.io/nexora-software-hub/sitemap.xml
+
+
